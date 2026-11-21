@@ -71,3 +71,7 @@ No condor job was submitted, released or removed by the pause. All subagents are
 ## 2026-11-14T09:51:15Z — final round started (D39–D48)
 Human: D39–D41, D43–D45 defaults; D46 3.8σ primary; D42 top-up + N_eff≥10 all SR classes; D47 joint VH likelihood, toys, limitations, repin, paper package; D48 G4 after single_r1 final.
 Brief: brief_final_round.md. executor-wh (Part A) and ZH-erratum executor (Part B) running.
+
+## 2026-11-21T13:31:00Z — E1 paused (orchestrator usage limit)
+- Done: block P (P1 artefact study: H1 veto confirmed, 0/2996 leaks; P2 CMS-SMP-19-013 13 TeV calibration), verifier passes on tests and block P (reviews/verify_E1_tests.md, verify_E1_P.md), E1-D13 diagnosis (prompt closure K_W 3.3, K_Z 1.8), E1-D14 factorised K x c_r ruling; v3 fake rows written (wh/work/e1/*/wh_rows_v3.json, zh_rows_v3.json).
+- Resume: (1) verifier on wh/VERIFY_REQUEST_E1_P2b.md (incl. E1-D14 v3 rows; F11 thin-ROOT veto rederivation with the LCG stack wh/scripts/envrun.sh); (2) executor L1-L3 (see wh/STATUS.md); (3) model rebuild + F1-F3; (4) paper, E1_report.md, opus review, AI_results E1 cost section, tag p2-final-v2, push.
