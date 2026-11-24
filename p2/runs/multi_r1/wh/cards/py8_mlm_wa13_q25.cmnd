@@ -1,0 +1,14 @@
+! E1 P2 MLM-merged (W/Z gamma +0-2j, 13 TeV): nJetMax=2, xqcut=10 (MG5), qCut=19 GeV. Merging UNVALIDATED until the DJR/merging-scale check (E1_plan.md).
+Main:numberOfEvents = NEVENTS
+Beams:LHEF = LHEFILE
+Random:setSeed = on
+Random:seed = PYSEED
+JetMatching:merge = on
+JetMatching:scheme = 1
+JetMatching:setMad = off
+JetMatching:qCut = 25.0
+JetMatching:coneRadius = 1.0
+JetMatching:etaJetMax = 5.0
+JetMatching:nJetMax = 2
+JetMatching:nQmatch = 5
+JetMatching:doShowerKt = off

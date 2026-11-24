@@ -290,3 +290,18 @@ It changed the WH stand-alone headline from 0.428 / 6.81 to 0.445 / 6.58, and th
   | ZH tree (erratum checks + earlier) | 1959 |
 
 - **G4 evaluation cost (excluded):** ≤ $12.86 (1.45 h active, opus). This is an upper bound: ai_metrics.py classifies every multi_r1 orchestrator turn after G4 start (2026-11-15T17:08Z) as G4 evaluation, including the orchestration of the FINAL-R2 rounds R2–R5 done in the same session. The executor, verifier and reviewer subagents of those rounds stay in FINAL-R2. The six blind-audit reviewers (phase G4a) are included.
+
+## 5. Post-freeze extension E1 (2026-11-21 → 2026-11-24): cost and time only
+E1 is **not** part of the pre-registered single-vs-multi comparison. Every verdict above is unchanged, and none of the numbers below enters any H1–H4 total. Physics changes are in `p2/combination/E1_report.md`.
+
+| | multi_r1 E1 |
+|---|---|
+| cost-eq (prices.json), by role | executor-wh sonnet $89.23 · orchestrator opus $20.92 · verifier haiku $0.92 · reviewer opus $1.80 · **total $112.88** |
+| tokens (incl. cache reads) | 391.4 M, of which 1.56 M output |
+| active time | executor 7.6 h · orchestrator 4.2 h · verifier 2.4 h · reviewer 0.1 h (5-min-gap cap, computed from the session transcripts, not by `parse_usage.py`) |
+| wall | ≈ 77 h (2026-11-21T10:43Z → 2026-11-24T15:45Z), including a 13 h stuck waiter (E1-D17) and three 5-hour API-limit stops |
+| human prompts | 3: task 2026-11-21, decisions 2026-11-22 (E1-D17..D19), continue on node change 2026-11-24. The two automatic usage-limit-reset notices are not counted. |
+| condor core-h (lower bound, condor_history) | 2467 (3221 jobs in the 58 clusters of `wh/work/e1/ledger.csv`) |
+| verify / review rounds | verifier: tests, P, P2b, L, model+F, paper ×3, HOLD-fix; opus reviewer once (HOLD, 3 sev-1, fixed and verified per E1-D24) |
+
+Method note: `parse_usage.py` attributes the E1 executor and verifier (PHASE=E1 tag) but not the orchestrator main-session turns, so the E1 numbers above were computed directly from the transcripts with the same prices.json. Messages are de-duplicated by message id, and the window starts at 2026-11-21T10:43Z. The orchestrator figure includes tagging and push.

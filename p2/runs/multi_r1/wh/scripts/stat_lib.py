@@ -13,6 +13,10 @@ pyhf.set_backend("numpy", pyhf.optimize.scipy_optimizer())
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from llcfg import LLQ, USE_VBS, LL_WIN
 V12 = os.environ.get("STAT_V12") == "1"; V11 = os.environ.get("STAT_V11") == "1" or V12; TABLE = os.environ.get("STAT_TABLE", "table"); YIELDS = os.environ.get("STAT_YIELDS", "yields"); SUF = "_v12" if V12 else ("_v11" if V11 else "")
+V13 = os.environ.get("STAT_V13") == "1"   # E1 model block (E1-D14/15/16): table_v13 (columns wlo/whi), fake-photon calibration nuisance, new L1/L2 lepton classes
+V14 = os.environ.get("STAT_V14") == "1"   # E1-D18: v14 = v13 leptons, fake photons as the frozen 05a model (c = 1, frozen fakerate / nonclosure / fake2_scen nuisances)
+if V14: V13 = True
+if V13: V11 = V12 = True; SUF = "_v14" if V14 else "_v13"
 def load():
     t = dict(np.load(f"{WH}/work/sel/{TABLE}.npz")); meta = json.load(open(f"{WH}/work/sel/{TABLE}_meta.json")); Y = json.load(open(f"{WH}/work/bgmodel/{YIELDS}.json")); return t, meta, Y
 GROUPS = {  # name: (samples, extra mask key, weight key)
@@ -22,6 +26,7 @@ GROUPS = {  # name: (samples, extra mask key, weight key)
     "efake_qcd_ll": (([LLQ], "ll") if (V11 and not USE_VBS) else (["ZH_Zajj_eFake"], "efqcd_ll")), "efake_qcd_eg": (([LLQ], "eg") if (V11 and not USE_VBS) else (["ZH_Zajj_eFake"], "efqcd_eg")), "efake_ew": (["ZH_Zajj_eFake"], "efew"),
     "ll_qcd": (["ZH_Zaajj_QCD_nomjj_lostlep"], None), "ll_other": (["ZH_Zaajj_EW_lostlep", "V_WWa_WH", "V_WZa_WH", "V_ZZa_WH"], None),
     "higgs_other": (["H_ggZH_wh", "H_ZH_tautau_wh", "H_ttH_1l", "H_ttH_dilep_wh", "H_tHq_lep", "H_tHW_1l", "ZH_EW_ZHjj_lostlep", "ZH_QCD_ZHjj_lostlep"], None)}
+if V13: GROUPS["npl_hf"] = (["Q_aabbj", "Q_aaccj"], "hf")   # E1-L1: enriched heavy-flavour rows replace the 05a factorised HF part
 GROUPS_VH_EXTRA = {"zhjj_ew": (["ZH_EW_ZHjj_lostlep"], None), "zhjj_qcd": (["ZH_QCD_ZHjj_lostlep"], None)}   # VH mode: ZH signal-like samples in the WH SR (lost lepton), scaled by mu_ZH / mu_VH
 ALLGROUPS = dict(GROUPS); ALLGROUPS.update(GROUPS_VH_EXTRA)
 TAUG_Z = {"efake_qcd_ll", "efake_qcd_eg", "efake_ew", "ll_qcd", "ll_other", "zhjj_ew", "zhjj_qcd"}
@@ -43,6 +48,11 @@ def hist(t, meta, g, m0, mgg=None):
     elif key == "efew": m &= ~t["qcddir"].astype(bool)
     x = t["mgg"] if mgg is None else mgg
     h = np.histogram(x[m], bins=EDGES, weights=w[m])[0]; h2 = np.histogram(x[m], bins=EDGES, weights=w[m]**2)[0]; return h, h2
+def var_ratio(t, meta, g, m0):
+    """(hi/nom, lo/nom) of group g at the selection from the columns whi / wlo of table_v13 (E1-D14/15/16 low/high variants)"""
+    ss, key = ALLGROUPS[g]; sid = [i for i, s in enumerate(meta["samples"]) if s in ss]; m = m0 & np.isin(t["sid"], sid)
+    nom = t["whf"][m].sum() if key == "hf" else t["w"][m].sum()
+    return (float(t["whi"][m].sum()/nom), float(max(t["wlo"][m].sum()/nom, 1e-3))) if nom > 0 else (1.0, 1.0)
 LLNORM = {}   # filled by build(): window content before/after the D49 normalisation of the LLQ templates
 RESONANT = {"sig", "tau", "hqcd", "higgs_other", "zhjj_ew", "zhjj_qcd"}   # v1.2 fix (verifier W1): the ZHjj H->gg cross-feed rows are RESONANT and must not be smoothed
 CENT = 0.5*(EDGES[:-1]+EDGES[1:])
@@ -116,10 +126,13 @@ def build(t, meta, Y, lumi=500.0, mu_groups=("sig",), nuis=True, mcstat=True, fs
             if g == "efake_ew": mods.append(nsys("C_EW", g, 1.025, 0.975))
             if g == "ll_other": mods.append(nsys("C_ZaaEW", g, 1.064, 0.936))   # declared 05a item 6: Zaajj EW C +-6.4 % (twin stat); V_* rows have 0 events at the selection (ps_V acts on nothing, logged)
             if g == "efake_qcd_ll" and not V11: mods.append(nsys("cov_eFake", g, 2.053, 1.0, bounds=(0.0, 3.0)))
-            if g.startswith("fake1"): mods.append(nsys("fakerate", g, 1.2, 0.8)); mods.append(nsys("nonclosure", g, 0.4, 1.0, bounds=(0.0, 1.6)))
-            if g == "fake2": mods.append(nsys("fakerate", g, 1.44, 0.64)); mods.append(nsys("fake2_scen", g, 9.0, 0.09))
+            if g.startswith("fake1") and V13 and not V14: hi_, lo_ = var_ratio(t, meta, g, m0); mods.append(nsys("fakecal", g, hi_, lo_))   # E1-D14/15: low = c_r(-1 sigma) with K = 1, high = largest variant
+            elif g.startswith("fake1"): mods.append(nsys("fakerate", g, 1.2, 0.8)); mods.append(nsys("nonclosure", g, 0.4, 1.0, bounds=(0.0, 1.6)))
+            if g == "fake2" and V13 and not V14: hi_, lo_ = var_ratio(t, meta, g, m0); mods.append(nsys("fakecal", g, hi_, lo_))
+            elif g == "fake2": mods.append(nsys("fakerate", g, 1.44, 0.64)); mods.append(nsys("fake2_scen", g, 9.0, 0.09))
             if g == "npl_misid": mods.append(nsys("npl_norm", g, 3.0, 0.3))
-            if g == "npl_hf": mods.append(nsys("hf_var", g, 2.0, 0.01))
+            if g == "npl_hf" and V13: hi_, lo_ = var_ratio(t, meta, g, m0); mods.append(nsys("hf_var", g, hi_, lo_))
+            elif g == "npl_hf": mods.append(nsys("hf_var", g, 2.0, 0.01))
             if g == "sig" and shape_sig is not None:
                 mods.append(dict(name="phscale", type="histosys", data=dict(hi_data=list(shape_sig["scale_hi"]*k), lo_data=list(shape_sig["scale_lo"]*k))))
                 mods.append(dict(name="phres", type="histosys", data=dict(hi_data=list(shape_sig["res_hi"]*k), lo_data=list(shape_sig["res_lo"]*k))))

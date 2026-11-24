@@ -1,0 +1,5 @@
+# Verifier (haiku) E1 block P2b audit, 2026-11-21 (orchestrator transcription of the read-only report)
+Reproduced: CMS signal 248/500/68/157; Wgg13/Zllgg13 yields 83.7/142.8/35.5/88.5; closure 0.338/0.286/0.522/0.564; K_W 3.302, K_Z 1.814 (rel unc 31.0/30.3 %); c_r flat 15.07/9.85, yield-level 18.25/11.67, binned W 24.40/17.21/8.41/3.67, Z 15.64/8.73/4.95; WH VBS nominal 74.06 (53.97+20.09), low 11.01, c=1 1.4153; ZH nominal 0.1140, low 0.0367; jobs 929209/210/213/215 exit 0, seeds unique; F11 veto on 30 thin ROOT files: R(Particle)=R(trace) for 198/198, keep 51/52, leak 0/146; F1, F3-F7, F9, F10 fixes present.
+FAIL 1: HIGH = max over K(1+dK) variants and literal (WH 200.24, ZH 0.3442) vs SPEC E1-D14 text "literal c +1 sigma" (WH 161.67, ZH 0.2368) -> orchestrator ruling E1-D15.
+FAIL 2: wh_rows_v3.json high components not from the same variant as the total (VBS 163.54+90.89 != 200.24).
+FAIL 3: E1-D10 not in SPEC. Minor 4: K CMS syst summed linearly over e, mu (conservative). Notes: Zllgg13 sigma -1.3 % vs gridpack; d_WZ 29 % applied in full to both groups (state it).

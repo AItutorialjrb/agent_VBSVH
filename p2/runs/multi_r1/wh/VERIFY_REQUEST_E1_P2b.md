@@ -33,3 +33,12 @@ Date UTC 2026-11-21 13:23. Report reports/E1_P2b_c_diagnosis.md; json work/e1/p2
 | WH VBS fake nominal / low / high (one, two in nominal) | 81.43 / 45.80 / 161.67 | 74.06 / 11.01 / 200.24 (one 53.97, two 20.09) | wh_rows_v3.json regions.VBS |
 | WH PEAK fake nominal / low / high | 11.371 / 6.389 / 21.777 | 10.343 / 1.538 / 26.919 | wh_rows_v3.json regions.PEAK |
 | ZH fake nominal / low / high (500 fb-1) | 0.1038 / 0.0734 / 0.2368 | 0.1140 / 0.0367 / 0.3442 | zh_rows_v3.json totals_events_500fb |
+
+## E1-D15 (HIGH = single variant)
+| quantity | v3 (component-wise) | v3b (E1-D15) | source key |
+|---|---|---|---|
+| WH VBS HIGH one / two / total | 163.54 / 90.89 / 200.24 | 129.70 / 70.54 / 200.24 (hi_flat) | wh_rows_v3b.json regions.VBS.high |
+| WH PRE HIGH total | 405.96 | 405.96 | wh_rows_v3b.json regions.PRE.high |
+| WH PEAK HIGH total | 26.919 | 26.919 | wh_rows_v3b.json regions.PEAK.high |
+| ZH HIGH | 0.3442 | 0.3442 (hi_y) | zh_rows_v3b.json totals_events_500fb.high |
+| K uncertainty | n/a | W 31 %, Z 30 % (CMS syst linear over e/mu; d_WZ 29.1 % in full to both) | refit_v3.json K |

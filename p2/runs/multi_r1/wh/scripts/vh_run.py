@@ -7,7 +7,7 @@ Results work/stat/vh_<task>_v12.json."""
 import sys, os, json, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vh_build import *
-task = sys.argv[1]; res = dict(task=task); VW = "/eos/home-r/rjiang/vbs_zh_codex_starter/p2/combination/vh_ws"
+task = sys.argv[1]; res = dict(task=task); VW = os.environ.get("VH_WS", "/eos/home-r/rjiang/vbs_zh_codex_starter/p2/combination/vh_ws")
 def z0_mu(m):
     z, mh = z0_asimov(m); return z
 def mu95(m, poi_name): return mu95_expected(m)   # refined grid (stat_lib)

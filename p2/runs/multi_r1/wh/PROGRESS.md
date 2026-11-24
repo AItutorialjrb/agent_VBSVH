@@ -63,3 +63,21 @@ ROLE=executor-wh PHASE=FINAL-R2: A1 submitted 913304 (test) 913305 (loose top-up
 - 2026-11-14 round2 reports regenerated; waiting 913378/913379
 - 2026-11-14 toys aggregated, all regenerated; STATUS READY FOR VERIFIERS
 - 2026-11-14 verifier-fix round: code done, waiting 913403-913407
+ROLE=executor-wh PHASE=E1 (2026-11-21 start)
+- E1 P: reports/E1_plan.md written; CMS-SMP-19-013 (arXiv:2105.12780) + HEPData ins1865855 verified (Fig.2 misID-jet sums reproduce paper Table 2: 918.1/1441.0/42.3/97.9; files work/e1/hepdata)
+- E1 P: scripts/e1/ (e1_trace.py tested on a wh-prod test full file, run_job_e1.sh, seeds_e1.py, cards/e1/*.mg5 syntax-checked for Wa13/Zlla13, make_e1_sub.py, cms_skim.py, cms_calib.py, rate_table13.py, p1_summary.py)
+- E1 P: gridpacks cluster 929183 (bigbird103); P1 tests 929184; P2 tests (Wjj13, Zjj13, tta2l13, Wjj13rate) 929186
+- E1 P: tests OK (P1_Wjets, P1_ttjj, Wjj13, Zjj13, tta2l13, Wjj13rate); prod submitted 929187 (P1, 440 jobs), 929189 (P2, 740 jobs); tests 929190-929192 submitted; Wa13 gridpack + P1_Wajjj test still running; STATUS waiting
+- E1: coordinator F1-F6 handled; 929193 P1_Wajjj prod, 929194 ttjj retry, 929195 Wa13 tests, 929196 tta1l13 prod; ledger rewritten
+- E1: Zlla13/Wa13 prod 929197; P1 partial summary, F5 check done
+- E1 block P complete: reports E1_P1/E1_P2, VERIFY_REQUEST_E1_P.md; c_A/B/Z computed; STATUS D-P1 raised
+- E1-D12 refit, WH/ZH rows, sanity check done; reports/VERIFY updated
+- E1-D13 + verifier fixes done; reports E1_P2b, VERIFY_REQUEST_E1_P2b
+- E1-D14: refit_v3, wh/zh_rows_v3, E1_P2b sec. 8, VERIFY appended
+- E1 checkpoint: D14 done; L1-L3 resume design in STATUS.md; no jobs running
+- E1-D15 v3b done
+- E1-D15 v3b done
+- E1-D15 v3b done
+- E1 block L done: reports E1_L1/L2/L3, VERIFY_REQUEST_E1_L
+- E1 model block partial: table_v13, stat_lib V13, ZH inputs v3, WH/ZH Z0 mu95 v13, D45 fired (frozen cuts kept)
+- E1 model+F verifier fixes done; paper/E1_report regenerated

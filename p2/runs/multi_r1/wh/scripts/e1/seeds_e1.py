@@ -6,7 +6,7 @@ and config/seeds_used_preG1.txt.  Toy seeds use a separate scheme (see scripts/e
 import os, re, glob
 ROOT = "/eos/home-r/rjiang/vbs_zh_codex_starter"; WH = f"{ROOT}/p2/runs/multi_r1/wh"; R = 7
 REG = {"P1_Wjets": 1, "P1_ttjj": 2, "P1_Wajjj": 3,
-       "Wa13": 10, "Zlla13": 11, "tta1l13": 12, "tta2l13": 13, "Wjj13": 14, "Zjj13": 15, "Wjj13rate": 16, "Zlla13q15": 17, "Zlla13q25": 18, "Wa13q15": 19, "Wa13q25": 20, "Wgg13": 21, "Zllgg13": 22}
+       "Wa13": 10, "Zlla13": 11, "tta1l13": 12, "tta2l13": 13, "Wjj13": 14, "Zjj13": 15, "Wjj13rate": 16, "Zlla13q15": 17, "Zlla13q25": 18, "Wa13q15": 19, "Wa13q25": 20, "Wgg13": 21, "Zllgg13": 22, "Q_aabbj": 30, "Q_aaccj": 31}
 def seed(sample, J):
     assert 0 <= J < 1000 and REG[sample] < 100
     return 2_000_000 + 100_000*R + 1000*REG[sample] + J

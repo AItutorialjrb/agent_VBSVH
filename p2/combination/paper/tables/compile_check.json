@@ -1,6 +1,9 @@
 {
  "T10_toys": "OK",
  "T11_limitations": "OK",
+ "T12_kscan": "OK",
+ "T12b_kscan_rejection": "OK",
+ "T13_scans_E1": "OK",
  "T1_samples_WH": "OK",
  "T1_samples_ZH": "OK",
  "T2_cutflow_WH": "OK",

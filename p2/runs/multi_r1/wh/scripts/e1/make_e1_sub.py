@@ -9,12 +9,13 @@ OLD = "/eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r1/wh/work/gridpack
 GPK = {"P1_Wjets": f"{OLD}/F_Wjjjj_gridpack_s2126100.tar.gz", "P1_ttjj": f"{OLD}/T_ttjj_1l_gridpack_s2127100.tar.gz", "P1_Wajjj": f"{OLD}/F_QCD_Wajjj_nomjj_gridpack_s2145100.tar.gz"}
 for s, J in (("Wa13", 10), ("Zlla13", 11), ("tta1l13", 12), ("tta2l13", 13), ("Wjj13", 14), ("Zjj13", 15), ("Wjj13rate", 16)):
     base = {"Wjj13rate": "Wjj13"}.get(s, s); GPK[s] = f"{E}/work/e1/gridpacks/{base}_gridpack_s{S.seed(base, 100)}.tar.gz"
-for s_ in ("Wgg13", "Zllgg13"):
+for s_ in ("Q_aabbj", "Q_aaccj", "Wgg13", "Zllgg13"):
     GPK[s_] = f"{E}/work/e1/gridpacks/{s_}_gridpack_s{S.seed(s_, 100)}.tar.gz"
 for s_ in ("Zlla13q15", "Zlla13q25", "Wa13q15", "Wa13q25"):   # merging-scale variants: same gridpack as the nominal, different PY8 qCut (independent LHE seed)
     b = s_.split("q")[0]; GPK[s_] = f"{E}/work/e1/gridpacks/{b}_gridpack_s{S.seed(b, 100)}.tar.gz"
 # sample: (cmnd, mode, flavour, mem MB)
-CFG = {"Wgg13": ("py8_generic.cmnd", "slim", "longlunch", 6000), "Zllgg13": ("py8_generic.cmnd", "slim", "longlunch", 6000),
+CFG = {"Q_aabbj": ("py8_generic.cmnd", "slim", "longlunch", 6000), "Q_aaccj": ("py8_generic.cmnd", "slim", "longlunch", 6000),
+       "Wgg13": ("py8_generic.cmnd", "slim", "longlunch", 6000), "Zllgg13": ("py8_generic.cmnd", "slim", "longlunch", 6000),
        "P1_Wjets": ("py8_generic.cmnd", "trace", "longlunch", 6000), "P1_ttjj": ("py8_generic.cmnd", "trace", "longlunch", 6000), "P1_Wajjj": ("py8_generic.cmnd", "trace", "longlunch", 6000),
        "Wa13": ("py8_mlm_wa13.cmnd", "slim", "longlunch", 6000), "Zlla13": ("py8_mlm_wa13.cmnd", "slim", "longlunch", 6000), "tta1l13": ("py8_generic.cmnd", "slim", "longlunch", 6000),
        "tta2l13": ("py8_generic.cmnd", "slim", "longlunch", 6000), "Wjj13": ("py8_generic.cmnd", "slim", "longlunch", 6000), "Zjj13": ("py8_generic.cmnd", "slim", "longlunch", 6000),

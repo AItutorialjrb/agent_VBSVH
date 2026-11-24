@@ -1,0 +1,54 @@
+{
+ "W": {
+  "table": "B",
+  "K": 3.301593602811586,
+  "K_rel": 0.3103680636217476,
+  "c_r_flat": 15.069869910477816,
+  "c_r_sig": 4.829712039074862,
+  "k_ref": 30.43447892426239,
+  "k_ref_rel_unc_stat_syst": 0.4461399722308475,
+  "k_ref_minus1sigma": 19.843000252116692,
+  "k_ref_plus1sigma": 39.15817636041073,
+  "k_high_E1D15": 58.69693779315931,
+  "Y1": 1.381,
+  "Y2": 0.03458,
+  "N_nominal": 74.06,
+  "N_high": 200.2,
+  "N_minus1sigma": 41.01887365658344,
+  "N_plus1sigma": 107.10112634341657,
+  "prescription": "E1-D24: k_eq solves Y1 k + Y2 k^2 = N (N includes K once); the pre-D24 value K*c_r double-counted K for the two-fake term",
+  "k_old_preD24": {
+   "k_ref": 49.75458609163637,
+   "k_ref_minus1sigma": 27.55707643435641,
+   "k_ref_plus1sigma": 71.95209574891632,
+   "k_high_E1D15": 93.93994430592006
+  },
+  "rate_only_K1_k10_note": "rate-only (K = 1) reading: c_r_flat / k(-10 %) quoted in the report"
+ },
+ "Z": {
+  "table": "Z",
+  "K": 1.813937012498187,
+  "K_rel": 0.3031778044217781,
+  "c_r_flat": 9.845715411436647,
+  "c_r_sig": 3.5011359718247417,
+  "k_ref": 13.478683346895382,
+  "k_ref_rel_unc_stat_syst": 0.4672987375789001,
+  "k_ref_minus1sigma": 7.180111634665425,
+  "k_ref_plus1sigma": 19.777255059125338,
+  "k_high_E1D15": 40.69616498246834,
+  "Y1": 0.008457799405626533,
+  "Y2": 0.0,
+  "N_nominal": 0.114,
+  "N_high": 0.3442,
+  "N_minus1sigma": 0.06072794391600538,
+  "N_plus1sigma": 0.16727205608399462,
+  "prescription": "E1-D24: k_eq solves Y1 k + Y2 k^2 = N (N includes K once); the pre-D24 value K*c_r double-counted K for the two-fake term",
+  "k_old_preD24": {
+   "k_ref": 17.85950759932875,
+   "k_ref_minus1sigma": 9.513782244381652,
+   "k_ref_plus1sigma": 26.20523295427585,
+   "k_high_E1D15": 32.6569432424017
+  },
+  "rate_only_K1_k10_note": "rate-only (K = 1) reading: c_r_flat / k(-10 %) quoted in the report"
+ }
+}

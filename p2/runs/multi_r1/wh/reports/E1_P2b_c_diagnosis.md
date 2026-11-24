@@ -100,3 +100,14 @@ VBS fake rows (events at 500 fb^-1; E1-D14 definition: NOMINAL = K x (c_r(pT(gg)
 
 ZH fake rows (500 fb^-1, one-fake only, ZH SR proxy as in sec. 5b): kappa 0.956: 0.0081; **E1-D14 nominal 0.1140**; low 0.0367; high 0.3442 (E1-D12 literal: nominal 0.1038, high 0.2368); direct count (frozen) 0.0590.
 WH VBS total: 05a 1.415 -> nominal 74.1 (one 54.0, two 20.1), low 11.0, high 200.2; signal 1.02. The model rebuild waits for the verifier of P2b.
+
+## 9. E1-D15: HIGH = one variant (supersedes the component-wise maximum of sec. 8)
+HIGH is the single variant with the largest total among {E1-D12 literal per-photon c +1 sigma (binned, flat, yield-level), K(1+sigma_K) x c_r +1 sigma (binned, flat, yield-level)}, evaluated per region; its one-fake and two-fake components are those of that same variant (wh_rows_v3b.json, zh_rows_v3b.json; v3 files kept). K uncertainty: the CMS signal systematics are added linearly over the e and mu channels of a group, statistics in quadrature; d_WZ = |K_W-K_Z|/(K_W+K_Z) = 29.1 % is applied in full to both groups.
+
+| region | HIGH variant | one-fake | two-fake | total | (v3 component-wise: one / two / total) |
+|---|---|---|---|---|---|
+| PRE | hi_flat | 265.5 | 140.5 | 406 | 334.7 / 181 / 406 |
+| VBS | hi_flat | 129.7 | 70.54 | 200.2 | 163.5 / 90.89 / 200.2 |
+| PEAK | hi_flat | 17.38 | 9.54 | 26.92 | 21.91 / 12.29 / 26.92 |
+
+ZH fake rows HIGH (500 fb^-1): variant hi_y, 0.3442 (v3 0.3442); nominal 0.1140, low 0.0367 unchanged.
