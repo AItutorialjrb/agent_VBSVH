@@ -6712,7 +6712,7 @@
  },
  "_missing": [],
  "_meta": {
-  "commit": "<to be pinned>",
+  "commit": "112c61582c17c46183188e5e777eb9f645c7e940",
   "script": "p2/runs/multi_r1/wh/scripts/make_paper_v14.py"
  }
 }
