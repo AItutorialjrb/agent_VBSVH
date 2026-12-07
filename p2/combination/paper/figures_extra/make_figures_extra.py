@@ -12,7 +12,7 @@ PN = json.load(open(f"{R}/combination/paper/paper_numbers.json"))
 def fig(f, name): f.savefig(f"{OUT}/{name}.pdf"); f.savefig(f"{OUT}/{name}.png", dpi=130); plt.close(f); print("wrote", name)
 def cp(k, n, cl=0.9545):
     a = 1 - cl; return (float(beta.ppf(a/2, k, n-k+1)) if k > 0 else 0.0, float(beta.ppf(1-a/2, k+1, n-k)) if k < n else 1.0)
-which = set(sys.argv[1:]) or {"A", "B", "C", "D"}
+which = set(sys.argv[1:]) or {"A", "B", "C", "D", "E"}
 
 # ============================================================ (A) fig_artefact_P1
 if "A" in which:
@@ -177,3 +177,40 @@ if "D" in which:
     ax.text(0.02, 0.76, "WH, def. (a), v14, 13.6 TeV, 500 fb$^{-1}$\nall cuts except $m_{jj}$ ($|m_{\\gamma\\gamma}-125|<3.5$)\nstored table starts at $m_{jj}=500$ GeV", transform=ax.transAxes, va="top", ha="left", fontsize=7)
     ax.legend(fontsize=6.2, loc="upper right"); f.tight_layout(); fig(f, "fig_wh_mjj_lambda")
     print("D numbers: S(mjj>600)=%.4f B=%.4f | lam=-1: direct(600-3000)=%.3f direct(all>600)=%.3f quad(600-3000)=%.3f | overflow >3000: sig %.4f bkg %.4f lam %.3f" % (tot_sm, hB[c600].sum()+ov['bkg'], cmp_dir, tot_dir, quad_m1[c600].sum(), ov['sig'], ov['bkg'], ov['lam']))
+
+# ============================================================ (E) fig_wh_nminus1: N-1 distributions, WH SR, v14, def. (a), 500 fb-1
+if "E" in which:
+    t = dict(np.load(f"{WH}/work/sel/table_v14.npz")); meta = json.load(open(f"{WH}/work/sel/table_v14_meta.json")); cid = meta["classes"]; CB = json.load(open(f"{WH}/work/sel/selection_final.json"))["cut_based"]["cuts"]
+    w = t["w"]; NSIG = 10
+    cuts = dict(mjj=t["mjj"] > CB["mjj"], deta=t["deta"] > CB["deta"], ptgg=t["ptgg"] > CB["ptgg"], win=np.abs(t["mgg"]-125) < CB["hw"], other=(t["met"] > CB["met"]) & (t["mt"] > CB["mt"]) & (t["ptl"] > CB["ptl"]) & (t["zstar"] < CB["zs"]))
+    T3 = [("nonprompt_lepton", "non-prompt lepton", "C8"), ("fake_photon", "fake $\\gamma$ (1+2 fake)", "C5"), ("tau_feeddown", "$\\tau$ feed-down", "C4"), ("other_higgs", "other Higgs", "C2"), ("lost_lepton_egamma", "lost lepton / $e\\to\\gamma$ $^\\dagger$", "C1"), ("prompt_irreducible", "prompt W$\\gamma\\gamma$", "C0")]
+    def cm(c): return (t["cls"] == cid["fake_photon_1"]) | (t["cls"] == cid["fake_photon_2"]) if c == "fake_photon" else (t["cls"] == cid[c])
+    sigm = t["cls"] == cid["signal"]
+    PAN = [("mgg", "$m_{\\gamma\\gamma}$ [GeV]", np.arange(100, 181, 1.0), "win", "GeV"), ("mjj", "$m_{jj}$ [GeV] (last bin: overflow)", np.arange(500, 2501, 100.0), "mjj", "100 GeV"),
+           ("deta", "$|\\Delta\\eta_{jj}|$", np.arange(2.5, 8.01, 0.25), "deta", "0.25"), ("ptgg", "$p_T^{\\gamma\\gamma}$ [GeV] (last bin: overflow)", np.arange(0, 401, 20.0), "ptgg", "20 GeV")]
+    f, axs = plt.subplots(2, 2, figsize=(11, 8)); res = {}
+    for ax, (var, xl, E, cutname, bw) in zip(axs.ravel(), PAN):
+        m = cuts["other"].copy()
+        for k in ("mjj", "deta", "ptgg", "win"):
+            if k != cutname: m &= cuts[k]
+        x = np.clip(t[var], E[0], E[-1]-1e-9); ctr = 0.5*(E[:-1]+E[1:]); wid = E[1]-E[0]
+        bot = np.zeros(len(ctr)); b2 = np.zeros(len(ctr))
+        for c, lb, col in T3:
+            mk = m & cm(c); h = np.histogram(x[mk], E, weights=w[mk])[0]; ax.bar(ctr, h, width=wid, bottom=bot, color=col, label=lb, lw=0); bot += h
+        mb = m & ~sigm; b2 = np.histogram(x[mb], E, weights=w[mb]**2)[0]; ax.fill_between(np.repeat(E, 2)[1:-1], np.repeat((bot-np.sqrt(b2)), 2), np.repeat((bot+np.sqrt(b2)), 2), facecolor="none", edgecolor="k", hatch="////", lw=0, alpha=.5, label="MC stat. (total bkg)")
+        hs = np.histogram(x[m & sigm], E, weights=w[m & sigm])[0]
+        ax.step(E, np.append(hs, hs[-1]), where="post", c="r", lw=1.5, label="EW WH$jj$ signal ($\\times1$)"); ax.step(E, np.append(NSIG*hs, NSIG*hs[-1]), where="post", c="r", lw=1.5, ls="--", label=f"signal $\\times{NSIG}$")
+        cut = {"mgg": None, "mjj": CB["mjj"], "deta": CB["deta"], "ptgg": CB["ptgg"]}[var]
+        ymax = 1.25*max(bot.max(), NSIG*hs.max()); ax.set_ylim(0, ymax); ax.set_xlim(E[0], E[-1])
+        if var == "mgg": ax.axvspan(125-CB["hw"], 125+CB["hw"], color="0.5", alpha=.25, label="$|m_{\\gamma\\gamma}-125|<3.5$ GeV")
+        else: ax.annotate("", xy=(cut+0.18*(E[-1]-E[0]), 0.85*ymax), xytext=(cut, 0.85*ymax), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4)); ax.axvline(cut, c="k", ls="--", lw=1)
+        ax.set_xlabel(xl); ax.set_ylabel(f"events / {bw} at 500 fb$^{{-1}}$")
+        # in-window (all-cuts) yields: region of the N-1 variable that passes its own cut; must reproduce Table T3
+        reg = (np.abs(t["mgg"]-125) < CB["hw"]) if var == "mgg" else (t[var] > cut); full = m & reg
+        S = w[full & sigm].sum(); B = w[full & ~sigm].sum(); per = {c: float(w[full & cm(c)].sum()) for c, _, _ in T3}
+        assert abs(S-PN["wh.comp.signal.Y"]["value"]) < 1e-9 and abs(B-sum(PN[f"wh.comp.{c}.Y"]["value"] for c in cid if c != "signal")) < 1e-9, (var, S, B)
+        assert abs(per["fake_photon"]-PN["wh.comp.fake_photon_1.Y"]["value"]-PN["wh.comp.fake_photon_2.Y"]["value"]) < 1e-9 and abs(per["prompt_irreducible"]-PN["wh.comp.prompt_irreducible.Y"]["value"]) < 1e-9
+        res[var] = dict(S=float(S), B=float(B), **per); ax.text(0.02, 0.97, f"pass all cuts: S = {S:.3f}, B = {B:.3f}", transform=ax.transAxes, va="top", fontsize=7)
+        if var == "mgg": ax.legend(fontsize=6.5, loc="upper right", ncol=2, bbox_to_anchor=(1.0, 0.9))
+    f.suptitle(f"WH, def. (a), v14 nominal, 13.6 TeV, 500 fb$^{{-1}}$: N-1 (all other final cuts applied); signal $\\times{NSIG}$ dashed", fontsize=9); f.tight_layout(rect=(0, 0, 1, .97)); fig(f, "fig_wh_nminus1")
+    for v, r in res.items(): print("E", v, {k: round(x, 4) for k, x in r.items()})
