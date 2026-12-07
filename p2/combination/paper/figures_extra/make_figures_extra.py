@@ -12,7 +12,7 @@ PN = json.load(open(f"{R}/combination/paper/paper_numbers.json"))
 def fig(f, name): f.savefig(f"{OUT}/{name}.pdf"); f.savefig(f"{OUT}/{name}.png", dpi=130); plt.close(f); print("wrote", name)
 def cp(k, n, cl=0.9545):
     a = 1 - cl; return (float(beta.ppf(a/2, k, n-k+1)) if k > 0 else 0.0, float(beta.ppf(1-a/2, k+1, n-k)) if k < n else 1.0)
-which = set(sys.argv[1:]) or {"A", "B", "C", "D", "E"}
+which = set(sys.argv[1:]) or {"A", "B", "C", "D", "E", "F"}
 
 # ============================================================ (A) fig_artefact_P1
 if "A" in which:
@@ -201,7 +201,7 @@ if "E" in which:
         hs = np.histogram(x[m & sigm], E, weights=w[m & sigm])[0]
         ax.step(E, np.append(hs, hs[-1]), where="post", c="r", lw=1.5, label="EW WH$jj$ signal ($\\times1$)"); ax.step(E, np.append(NSIG*hs, NSIG*hs[-1]), where="post", c="r", lw=1.5, ls="--", label=f"signal $\\times{NSIG}$")
         cut = {"mgg": None, "mjj": CB["mjj"], "deta": CB["deta"], "ptgg": CB["ptgg"]}[var]
-        ymax = 1.25*max(bot.max(), NSIG*hs.max()); ax.set_ylim(0, ymax); ax.set_xlim(E[0], E[-1])
+        ymax = 1.6*max((bot+np.sqrt(b2)).max(), NSIG*hs.max()); ax.set_ylim(0, ymax); ax.set_xlim(E[0], E[-1])
         if var == "mgg": ax.axvspan(125-CB["hw"], 125+CB["hw"], color="0.5", alpha=.25, label="$|m_{\\gamma\\gamma}-125|<3.5$ GeV")
         else: ax.annotate("", xy=(cut+0.18*(E[-1]-E[0]), 0.85*ymax), xytext=(cut, 0.85*ymax), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4)); ax.axvline(cut, c="k", ls="--", lw=1)
         ax.set_xlabel(xl); ax.set_ylabel(f"events / {bw} at 500 fb$^{{-1}}$")
@@ -210,7 +210,75 @@ if "E" in which:
         S = w[full & sigm].sum(); B = w[full & ~sigm].sum(); per = {c: float(w[full & cm(c)].sum()) for c, _, _ in T3}
         assert abs(S-PN["wh.comp.signal.Y"]["value"]) < 1e-9 and abs(B-sum(PN[f"wh.comp.{c}.Y"]["value"] for c in cid if c != "signal")) < 1e-9, (var, S, B)
         assert abs(per["fake_photon"]-PN["wh.comp.fake_photon_1.Y"]["value"]-PN["wh.comp.fake_photon_2.Y"]["value"]) < 1e-9 and abs(per["prompt_irreducible"]-PN["wh.comp.prompt_irreducible.Y"]["value"]) < 1e-9
-        res[var] = dict(S=float(S), B=float(B), **per); ax.text(0.02, 0.97, f"pass all cuts: S = {S:.3f}, B = {B:.3f}", transform=ax.transAxes, va="top", fontsize=7)
-        if var == "mgg": ax.legend(fontsize=6.5, loc="upper right", ncol=2, bbox_to_anchor=(1.0, 0.9))
-    f.suptitle(f"WH, def. (a), v14 nominal, 13.6 TeV, 500 fb$^{{-1}}$: N-1 (all other final cuts applied); signal $\\times{NSIG}$ dashed", fontsize=9); f.tight_layout(rect=(0, 0, 1, .97)); fig(f, "fig_wh_nminus1")
+        res[var] = dict(S=float(S), B=float(B), **per); ax.text(0.02, 0.97, f"pass all cuts: S = {S:.3f}, B = {B:.3f}", transform=ax.transAxes, va="top", fontsize=8)
+    hh, ll_ = axs[0, 0].get_legend_handles_labels(); f.legend(hh, ll_, loc="upper center", ncol=5, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 0.955))
+    f.suptitle(f"WH, def. (a), v14 nominal, 13.6 TeV, 500 fb$^{{-1}}$: N-1 (all other final cuts applied); signal $\\times{NSIG}$ dashed", fontsize=9, y=0.995); f.tight_layout(rect=(0, 0, 1, .90)); fig(f, "fig_wh_nminus1")
     for v, r in res.items(): print("E", v, {k: round(x, 4) for k, x in r.items()})
+
+# ============================================================ (F) fig_zh_nminus1: APPROXIMATE ZH N-1 (v14 composition, 500 fb-1)
+if "F" in which:
+    ROOT = "/eos/home-r/rjiang/vbs_zh_codex_starter"; FN = f"{ROOT}/work/final_ntuples"; M7 = f"{ROOT}/work/m7_analysis"; ZC = f"{R}/combination/zh_check/out/ff2_nominal.json"
+    FIN = json.load(open(f"{FN}/final.json")); REG = json.load(open(ZC))["registry"]; GEN = json.load(open(ZC))["genmjj"]; OPT = FIN["optimum"]; MU, SIG = FIN["resolution"]["mu"], FIN["resolution"]["sigma_core"]; MZ = 91.1876; LUMI = 500.0
+    ZP = json.load(open(f"{R}/combination/vh_ws_v4/zh_paper_inputs.json"))["results"]["500_a"]["corrected"]; COMP = ZP["components"]; CLS = ZP["classes"]
+    assert OPT == {"zwin": 25.0, "mllgg": 100.0, "gpt": 25.0, "ratio": [1/3, 0.25], "bveto": False, "zep": 99.0, "mjj": 500.0, "deta": 3.5, "wk": 2.0}
+    LO, HI = MU-2*SIG, MU+2*SIG; assert abs(LO-120.84) < 0.01 and abs(HI-129.11) < 0.01
+    def load(names):
+        parts = [dict(np.load(f"{FN}/{n}" if os.path.exists(f"{FN}/{n}") else f"{M7}/{n}")) for n in names]
+        return {k: np.concatenate([q[k] for q in parts]) for k in parts[0] if k != "nev_total"}
+    VARS = ["mll", "ng", "nj", "mllgg", "g1pt", "g2pt", "mgg", "mjj", "detajj"]
+    def cutmasks(d):
+        with np.errstate(invalid="ignore"):
+            base = np.isfinite(d["mll"]) & (d["ng"] >= 2) & (d["nj"] >= 2) & (d["mllgg"] > OPT["mllgg"]) & (d["g1pt"] > OPT["gpt"]) & (d["g2pt"] > OPT["gpt"]) & (d["g1pt"]/d["mgg"] > OPT["ratio"][0]) & (d["g2pt"]/d["mgg"] > OPT["ratio"][1])
+            return dict(mll=np.abs(d["mll"]-MZ) < OPT["zwin"], mjj=d["mjj"] > OPT["mjj"], deta=d["detajj"] > OPT["deta"], win=(d["mgg"] > LO) & (d["mgg"] < HI)), base
+    # event-level classes (paper classes of T3-ZH); weight per event = w_evt_fb x 500 (x twin ratio C on B_QCD only)
+    EVC = {"EW ZHjj (signal)": [("S_EW_ZHjj", ["S_EW_ZHjj.npz"])], "QCD ZHjj": [("H_QCD_ZHjj", ["H_QCD_ZHjj.npz"])],
+           "other H->gg": [("H_ggZH", ["H_ggZH_py8dec__c000.npz"]), ("H_ttH", ["H_ttH__c000.npz", "tv2_H_ttH.npz"])],
+           "Zgg (QCD+EW)": [("B_QCD_Zaajj_vbs", ["B_QCD_zaajj_vbs__c000.npz"]), ("B_EW_Zaajj_vbs_is1", ["B_EW_zaajj_vbs_is1h__c000.npz"]), ("B_EW_Zaajj_vbs_is2", ["B_EW_zaajj_vbs_is2__c000.npz"]), ("B_EW_Zaajj_vbs_is3", ["B_EW_zaajj_vbs_is3__c000.npz"])]}
+    DATA = {}; yres = {}
+    for cls, subs in EVC.items():
+        for sid, files in subs:
+            d = load(files); wgt = REG[sid]["w_evt_fb"]*LUMI*(GEN[sid]["C_opt"] if sid == "B_QCD_Zaajj_vbs" else 1.0); cm_, base = cutmasks(d); full = base & cm_["mll"] & cm_["mjj"] & cm_["deta"] & cm_["win"]
+            y = wgt*full.sum(); assert abs(y-COMP[sid]["y"]) < 1e-9*max(1, COMP[sid]["y"])*10 and full.sum() == COMP[sid]["raw_win"], (sid, y, COMP[sid]["y"], full.sum(), COMP[sid]["raw_win"])   # reproduces the paper component exactly
+            DATA[sid] = dict(cls=cls, d={k: d[k] for k in VARS}, w=wgt, cm=cm_, base=base); yres[sid] = float(y)
+    # shape-less components: everything else of T3-ZH, flat
+    SHL = {"Zg + fake g (QCD+EW)": CLS["Zg + fake g (QCD+EW)"], "top (ttgg, ttg, tWg)": CLS["top (ttgg, ttg, tWg)"], "nonprompt_lepton": CLS["nonprompt_lepton"], "H_ZH_tautau (in other H->gg)": COMP["H_ZH_tautau"]["y"], "H_tHW (in other H->gg)": COMP["H_tHW"]["y"]}
+    for cls in CLS: assert abs(CLS[cls]-PN[f"zh.comp.{cls}"]["value"]) < 1e-12
+    evH = yres["H_ggZH"]+yres["H_ttH"]; assert abs(evH+COMP["H_ZH_tautau"]["y"]+COMP["H_tHW"]["y"]-CLS["other H->gg"]) < 1e-9
+    evZgg = sum(yres[k] for k in yres if k.startswith("B_")); assert abs(evZgg-CLS["Zgg (QCD+EW)"]) < 1e-9
+    Yshl = sum(SHL.values()); Bev = yres["H_QCD_ZHjj"]+evH+evZgg; Btot = Bev+Yshl; assert abs(Btot-(sum(CLS.values())-CLS["EW ZHjj (signal)"])) < 1e-9
+    PAN = [("mgg", "$m_{\\gamma\\gamma}$ [GeV]", np.arange(100, 181, 1.0), "win"), ("mjj", "$m_{jj}$ [GeV] (last bin: overflow)", np.arange(500, 2501, 100.0), "mjj"), ("detajj", "$|\\Delta\\eta_{jj}|$ (last bin: overflow)", np.arange(0, 8.01, 0.4), "deta"), ("mll", "$m_{\\ell\\ell}$ [GeV]", np.arange(50, 151, 2.5), "mll")]
+    STK = [("QCD ZHjj", "QCD ZHjj", "C1"), ("other H->gg", "other H$\\to\\gamma\\gamma$ (ggZH, ttH events)", "C2"), ("Zgg (QCD+EW)", "Z$\\gamma\\gamma$ (QCD$\\times$2.37 + EW)", "C0")]
+    f, axs = plt.subplots(2, 2, figsize=(11, 8)); out = {}
+    for ax, (var, xl, E, cn) in zip(axs.ravel(), PAN):
+        wid = E[1]-E[0]; ctr = 0.5*(E[:-1]+E[1:]); bot = np.zeros(len(ctr)); b2 = np.zeros(len(ctr)); hsig = np.zeros(len(ctr)); full_y = {}
+        key = {"mgg": "win", "mjj": "mjj", "detajj": "deta", "mll": "mll"}[var]
+        for cls, lab, col in STK:
+            h = np.zeros(len(ctr))
+            for sid, D in DATA.items():
+                if D["cls"] != cls: continue
+                m = D["base"].copy()
+                for k in ("mll", "mjj", "deta", "win"):
+                    if k != key: m &= D["cm"][k]
+                x = np.clip(D["d"][var][m], E[0], E[-1]-1e-9); hh = np.histogram(x, E)[0]; h += D["w"]*hh; b2 += D["w"]**2*hh
+            ax.bar(ctr, h, width=wid, bottom=bot, color=col, label=lab, lw=0); bot += h
+        # shape-less: flat over the panel range, integral over the region passing the panel's own cut = in-window yield
+        lo_, hi_ = {"mgg": (LO, HI), "mjj": (OPT["mjj"], E[-1]), "detajj": (OPT["deta"], E[-1]), "mll": (MZ-OPT["zwin"], MZ+OPT["zwin"])}[var]
+        dens = Yshl/(hi_-lo_); hf = np.full(len(ctr), dens*wid); ax.bar(ctr, hf, width=wid, bottom=bot, facecolor="none", edgecolor="0.35", hatch="..", lw=0, label="shape-less classes (flat)"); bot += hf
+        D = DATA["S_EW_ZHjj"]; m = D["base"].copy()
+        for k in ("mll", "mjj", "deta", "win"):
+            if k != key: m &= D["cm"][k]
+        hs = D["w"]*np.histogram(np.clip(D["d"][var][m], E[0], E[-1]-1e-9), E)[0]; NS = 10
+        band = np.sqrt(b2); ax.fill_between(np.repeat(E, 2)[1:-1], np.repeat(bot-band, 2), np.repeat(bot+band, 2), facecolor="none", edgecolor="k", hatch="////", lw=0, alpha=.5, label="MC stat. (event classes)")
+        ax.step(E, np.append(hs, hs[-1]), where="post", c="r", lw=1.5, label="EW ZHjj signal ($\\times1$)"); ax.step(E, np.append(NS*hs, NS*hs[-1]), where="post", c="r", lw=1.5, ls="--", label=f"signal $\\times{NS}$")
+        ymax = 1.6*max((bot+band).max(), NS*hs.max()); ax.set_ylim(0, ymax); ax.set_xlim(E[0], E[-1])
+        if var == "mgg": ax.axvspan(LO, HI, color="0.5", alpha=.25, label="$|m_{\\gamma\\gamma}-\\mu|<2\\sigma$ (120.8-129.1)")
+        elif var == "mll":
+            for c_, d_ in ((MZ-OPT["zwin"], 1), (MZ+OPT["zwin"], -1)): ax.axvline(c_, c="k", ls="--", lw=1); ax.annotate("", xy=(c_+d_*0.12*(E[-1]-E[0]), 0.85*ymax), xytext=(c_, 0.85*ymax), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4))
+        else: ax.axvline(lo_, c="k", ls="--", lw=1); ax.annotate("", xy=(lo_+0.18*(E[-1]-E[0]), 0.85*ymax), xytext=(lo_, 0.85*ymax), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4))
+        S_ = DATA["S_EW_ZHjj"]["w"]*(DATA["S_EW_ZHjj"]["base"] & DATA["S_EW_ZHjj"]["cm"]["mll"] & DATA["S_EW_ZHjj"]["cm"]["mjj"] & DATA["S_EW_ZHjj"]["cm"]["deta"] & DATA["S_EW_ZHjj"]["cm"]["win"]).sum()
+        ax.set_xlabel(xl); ax.set_ylabel(f"events / {wid:g}{' GeV' if var in ('mgg','mjj','mll') else ''} at 500 fb$^{{-1}}$"); ax.text(0.02, 0.97, f"pass all cuts: S = {S_:.4f}, B = {Btot:.4f}", transform=ax.transAxes, va="top", fontsize=8)
+        out[var] = dict(S=float(S_), B=float(Btot))
+    hh, ll_ = axs[0, 0].get_legend_handles_labels(); f.legend(hh, ll_, loc="upper center", ncol=4, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 0.955))
+    f.suptitle("ZH, def. (a), v14 composition, 13.6 TeV, 500 fb$^{-1}$: APPROXIMATE N-1 (event shapes from the frozen ntuples; shape-less classes flat)", fontsize=9, y=0.995); f.tight_layout(rect=(0, 0, 1, .90)); fig(f, "fig_zh_nminus1")
+    print("F yields per component (event-level, equal to the paper components):", {k: round(v, 5) for k, v in yres.items()})
+    print("F classes (paper):", {k: round(v, 5) for k, v in CLS.items()}); print("F shape-less:", {k: round(v, 5) for k, v in SHL.items()}, "sum", round(Yshl, 5), "of bkg", round(Yshl/Btot, 4), "of S+B", round(Yshl/(Btot+CLS["EW ZHjj (signal)"]), 4)); print("F panels", out)
