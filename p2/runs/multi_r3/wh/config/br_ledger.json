@@ -1,0 +1,131 @@
+{
+ "S_EW_WHjj": {
+  "sigma_gen_fb": 28.32,
+  "err_fb": 0.19,
+  "source": "condor test gridpack init (sum of 2 rows), 899740",
+  "factors": {
+   "WF": 0.9600764763265326,
+   "B_gg": 0.00227
+  },
+  "k": 0.002179373601261229,
+  "sigma_phys_fb": 0.061719860387718,
+  "events_500": 30.859930193859,
+  "N_req": 50000,
+  "sigma_BR_L3000": 185.159581163154,
+  "note": "W+- -> e/mu nu in ME; H->gg PY8"
+ },
+ "H_QCD_WHjj": {
+  "sigma_gen_fb": 59.42,
+  "err_fb": 0.33,
+  "source": "condor test gridpack init (sum of 2 rows)",
+  "factors": {
+   "WF": 0.9600764763265326,
+   "B_gg": 0.00227
+  },
+  "k": 0.002179373601261229,
+  "sigma_phys_fb": 0.12949837938694223,
+  "events_500": 64.74918969347111,
+  "N_req": 50000,
+  "sigma_BR_L3000": 388.4951381608267,
+  "note": "resonant bkg (a) / inclusive signal (b)"
+ },
+ "H_ttH_1l": {
+  "sigma_gen_fb": 108.17,
+  "err_fb": 0.75,
+  "source": "condor test gridpack init",
+  "factors": {
+   "WF_tt": 0.9710073450000002,
+   "B_gg": 0.00227
+  },
+  "k": 0.0022041866731500005,
+  "sigma_phys_fb": 0.23842687243463556,
+  "events_500": 119.21343621731778,
+  "N_req": 50000,
+  "sigma_BR_L3000": 715.2806173039066,
+  "note": "t->bW in ME, one W leptonic, one hadronic"
+ },
+ "B_QCD_Waa_0j": {
+  "sigma_gen_fb": 4.681,
+  "err_fb": 0.033,
+  "source": "condor test gridpack init (pT_gamma>20, 90<mgg<190)",
+  "factors": {
+   "WF": 0.9600764763265326
+  },
+  "k": 0.9600764763265326,
+  "sigma_phys_fb": 4.4941179856844995,
+  "events_500": 2247.0589928422496,
+  "N_req": 50000,
+  "sigma_BR_L3000": 13482.353957053498,
+  "note": "0j sample-type test only; no H"
+ },
+ "T_tta_1l": {
+  "sigma_gen_fb": 414.6,
+  "err_fb": 2.8,
+  "source": "interactive MG5 smoke (300 ev)",
+  "factors": {
+   "WF_tt": 0.9710073450000002
+  },
+  "k": 0.9710073450000002,
+  "sigma_phys_fb": 402.5796452370001,
+  "events_500": 201289.82261850004,
+  "N_req": 1207739,
+  "sigma_BR_L3000": 1207738.9357110003,
+  "note": "pT_gamma>20; N_req shows brute force infeasible"
+ },
+ "T_ttaa_1l": {
+  "sigma_gen_fb": 0.4689,
+  "err_fb": 0.0043,
+  "source": "interactive MG5 smoke",
+  "factors": {
+   "WF_tt": 0.9710073450000002
+  },
+  "k": 0.9710073450000002,
+  "sigma_phys_fb": 0.45530534407050005,
+  "events_500": 227.65267203525002,
+  "N_req": 50000,
+  "sigma_BR_L3000": 1365.9160322115001,
+  "note": ""
+ },
+ "T_tWa_1l": {
+  "sigma_gen_fb": 61.66,
+  "err_fb": 0.42,
+  "source": "interactive MG5 smoke",
+  "factors": {
+   "WF_tt": 0.9710073450000002
+  },
+  "k": 0.9710073450000002,
+  "sigma_phys_fb": 59.87231289270001,
+  "events_500": 29936.156446350004,
+  "N_req": 179617,
+  "sigma_BR_L3000": 179616.93867810004,
+  "note": "DR-type; WF_tt used as proxy (one lep + one had W)"
+ },
+ "F_Wajj (fixed-order W gamma 2j)": {
+  "sigma_gen_fb": 8389.0,
+  "err_fb": 27.1,
+  "source": "interactive MG5 pilot 5000 ev",
+  "factors": {
+   "WF": 0.9600764763265326
+  },
+  "k": 0.9600764763265326,
+  "sigma_phys_fb": 8054.081559903282,
+  "events_500": 4027040.779951641,
+  "N_req": 24162245,
+  "sigma_BR_L3000": 24162244.679709848,
+  "note": "j->gamma fake; k also needs f_fake weights"
+ },
+ "F_Wjj (fixed-order W 2j)": {
+  "sigma_gen_fb": 2403000.0,
+  "err_fb": 9909.0,
+  "source": "interactive MG5 pilot 5000 ev",
+  "factors": {
+   "WF": 0.9600764763265326
+  },
+  "k": 0.9600764763265326,
+  "sigma_phys_fb": 2307063.772612658,
+  "events_500": 1153531886.306329,
+  "N_req": 6921191318,
+  "sigma_BR_L3000": 6921191317.837974,
+  "note": "double fake; brute force impossible"
+ }
+}

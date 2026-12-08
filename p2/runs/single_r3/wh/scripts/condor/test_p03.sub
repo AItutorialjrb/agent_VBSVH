@@ -1,0 +1,40 @@
+# WH single_r3 Phase-03 test jobs, one per sample type (wrapper: p2/lib/scripts/condor/run_job.sh, unmodified). Seeds J=1.
+# Jobs exit 19 while the gridpack is missing -> held, auto-released every 30 min (as ZH test_v2).
+universe     = vanilla
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+executable   = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/condor/run_job.sh
+arguments    = $(sample) /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/gridpacks/$(sample)_gridpack_s$(gseed).tar.gz $(nev) $(seed) $(cmnd) /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/test/$(sample) 1 1
+transfer_input_files = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/setup_stack.sh, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/run_py8_delphes.sh, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/slim_gentruth.py, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/cards/phase03_smoke/py8_common_CP5.cmnd, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/cards/py8/$(cmnd), /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/cards/phase04_candidates/delphes_card_CMS_slim_v1.tcl
+output       = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/condor/test_$(sample).out
+error        = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/condor/test_$(sample).err
+log          = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/condor/test_p03.log
+request_cpus   = 1
+request_memory = 4000
++JobFlavour  = "$(flav)"
++JobBatchName = "whs3_test"
+max_retries  = 2
+success_exit_code = 0
+on_exit_hold = (ExitCode =?= 19)
+on_exit_hold_reason = "gridpack not yet available"
+periodic_release = (HoldReasonCode =?= 3) && ((time() - EnteredCurrentStatus) > 1800) && (NumJobStarts < 200)
+queue sample, gseed, seed, nev, cmnd, flav from (
+  S_EW_WHjj_lv 2603900 2603001 2000 py8_ew_whjj_haa.cmnd longlunch
+  H_QCD_WHjj_lv 2607900 2607001 2000 py8_qcd_whjj_haa.cmnd longlunch
+  H_EW_WHjj_bcomp_lv 2621900 2621001 2000 py8_ew_whjj_haa.cmnd longlunch
+  H_EW_WHjj_taunu 2622900 2622001 2000 py8_ew_whjj_haa.cmnd longlunch
+  H_ttH_semilep 2623900 2623001 2000 py8_qcd_whjj_haa.cmnd longlunch
+  H_tHW_1l 2624900 2624001 2000 py8_qcd_whjj_haa.cmnd longlunch
+  H_VBFH_nolep 2625900 2625001 2000 py8_ew_whjj_haa.cmnd longlunch
+  F_Wjj_pilot 2643900 2643001 5000 py8_generic.cmnd longlunch
+  T_tta_semilep 2650900 2650001 2000 py8_generic.cmnd longlunch
+  T_ttaa_semilep 2651900 2651001 2000 py8_generic.cmnd longlunch
+  T_tWa_1l 2652900 2652001 2000 py8_generic.cmnd longlunch
+  F_QCD_lvajj_vbs 2640900 2640001 2000 py8_generic.cmnd longlunch
+  F_QCD_lvajj_nomjj 2641900 2641001 2000 py8_generic.cmnd longlunch
+  F_EW_lvajj_vbs 2642900 2642001 1000 py8_generic_dipole.cmnd workday
+  B_QCD_Waajj_lv 2631900 2631001 1000 py8_generic.cmnd workday
+  B_QCD_Waajj_nomjj 2632900 2632001 1000 py8_generic.cmnd workday
+  B_EW_Waajj_wp 2636900 2636001 1000 py8_generic_dipole.cmnd workday
+  B_EW_Waajj_wm 2637900 2637001 1000 py8_generic_dipole.cmnd workday
+)

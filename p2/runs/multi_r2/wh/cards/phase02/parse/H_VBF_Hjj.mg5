@@ -1,0 +1,11 @@
+# WH Phase 02 card H_VBF_Hjj -- EW (0,3) VBF H jj, H undecayed in LHE, H->aa forced in PY8; other-Higgs-mode bound with non-prompt lepton (conditional production)
+# UNVALIDATED until reports/02_background_overlap.md; OUTDIR/SEED substituted by scripts/mg5_run_p02.sh (validation) or the Phase-04 gridpack script.
+set automatic_html_opening False
+set auto_update 0
+set nb_core 4
+set run_mode 2
+set lhapdf_py3 lhapdf-config
+import model sm-no_b_mass
+define p = u c d s u~ c~ d~ s~
+define j = u c d s u~ c~ d~ s~
+generate p p > h j j QCD=0 QED=3

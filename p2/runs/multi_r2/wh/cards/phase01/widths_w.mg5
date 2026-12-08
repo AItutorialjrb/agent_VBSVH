@@ -1,0 +1,5 @@
+# W/Z-width derivation from model (sm-no_b_mass): LO partial widths; --path is a COPY of restrict_no_b_mass.dat (installed model untouched)
+set auto_update 0
+set automatic_html_opening False
+import model sm-no_b_mass
+compute_widths w+ z --path=/eos/home-r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p01/widths/pc_in.dat --body_decay=2

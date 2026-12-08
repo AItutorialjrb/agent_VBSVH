@@ -1,0 +1,17 @@
+# WH Phase 02 card F_EW_Wgjj_nomjj -- EW (0,4) W gamma jj, 4F, W->l nu; fake photon from jet in Delphes; no mmjj cut (twin)
+# UNVALIDATED until reports/02_background_overlap.md; OUTDIR/SEED substituted by scripts/mg5_run_p02.sh (validation) or the Phase-04 gridpack script.
+set automatic_html_opening False
+set auto_update 0
+set nb_core 4
+set run_mode 2
+set lhapdf_py3 lhapdf-config
+import model sm-no_b_mass
+define p = u c d s u~ c~ d~ s~
+define j = u c d s u~ c~ d~ s~
+define lt+ = e+ mu+ ta+
+define lt- = e- mu- ta-
+define vlt = ve vm vt
+define vlt~ = ve~ vm~ vt~
+define q = u c d s u~ c~ d~ s~
+generate p p > w+ a j j QCD=0 QED=4, w+ > lt+ vlt
+add process p p > w- a j j QCD=0 QED=4, w- > lt- vlt~

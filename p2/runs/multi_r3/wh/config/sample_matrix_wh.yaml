@@ -1,0 +1,32 @@
+# WH background/overlap matrix (Phase 02, multi_r3). status: measured = MG5 interactive/condor in this run; reuse = frozen ZH sample;
+# pilot = lower bound (fixed-order pilot); TBD = to be measured in Phase 04; ESTIMATE = labelled arithmetic, never a yield.
+final_state: "exactly 1 isolated e/mu, MET, >=2 isolated photons (m_gg window), >=2 VBS jets, b-veto"
+lumi_fb: [500, 1000, 3000]
+B_gg: 0.00227
+WF: 0.96008        # B_PDG(W->e/mu nu)/B_MG5LO
+WF_tt: 0.97101
+prompt_photon_partition: {W_jets: "N_prompt_gamma==0", W_gamma_jets: "N_prompt_gamma==1", W_gamma_gamma_jets: "N_prompt_gamma>=2", shower_QED: "ON in all samples", thresholds: "pT>20 (gen) / dR>0.4, same as ME gen cuts of the higher-multiplicity sample"}
+samples:
+  S_EW_WHjj:      {role: signal, order: "(0,4)", sigma_fb: 28.32, status: measured, N_req_3000: 50000}
+  H_QCD_WHjj:     {role: resonant bkg (a) / inclusive signal (b)", order: "(2,2)", sigma_fb: 59.42, status: measured, N_req_3000: 50000}
+  I_WHjj:         {role: signed interference, sigma_undecayed_fb: -0.258, status: measured, N_req_3000: sigma-only}
+  S_offshell:     {role: syst (pole approx), order: "(0,5) l v H j j", sigma_fb: 25.11, status: measured, note: "0.89 x on-shell chain; D-WH-5"}
+  H_ttH_1l:       {role: resonant bkg, sigma_fb: 108.17, status: measured, N_req_3000: 50000}
+  H_tHW_1l:       {role: resonant bkg small, status: TBD, proxy: "frozen ZH H_tHW 0.787 fb dilepton"}
+  H_tHq_1l:       {role: resonant bkg small, status: TBD}
+  H_ZH_lostlepton: {role: resonant bkg, status: reuse, samples: [ew_zhjj_zll, qcd_zhjj_zll, H_ggZH_py8dec, H_ZH_tautau]}
+  H_ttH_dilep_lostlepton: {role: resonant bkg, status: reuse, samples: [H_ttH]}
+  B_EW_Waajj:     {role: continuum, order: "(0,5) on-shell W chain", status: TBD, note: "interactive sigma timed out at 1200 s (46516 diagrams) -> gridpack in Phase 04"}
+  B_QCD_Waajj:    {role: continuum, order: "(2,3) on-shell W chain", status: TBD, note: "timed out at 1200 s (15348 diagrams)"}
+  B_QCD_Waa_0j:   {role: sample-type test only, sigma_fb: 4.681, status: measured}
+  I_Waajj:        {role: signed continuum interference, status: TBD}
+  F_Wajj:         {role: 1 fake gamma, sigma_fb: 8389, status: pilot, N_req_brute: 24162245}
+  F_Wjj:          {role: 2 fake gamma, sigma_fb: 2403000, status: pilot, N_req_brute: 6921191318}
+  F_Zajj_ee:      {role: e->gamma, sigma_fb: 589.3, status: pilot}
+  X_aajj_lepfake: {role: nonprompt lepton, sigma_fb: 6308, status: bound-only}
+  T_tta_1l:       {role: 1 prompt gamma + fake, sigma_fb: 414.6, status: measured-smoke, N_req_3000: 1207739}
+  T_ttaa_1l:      {role: prompt gg, sigma_fb: 0.4689, status: measured-smoke, N_req_3000: 50000}
+  T_tWa_1l:       {role: 1 gamma, sigma_fb: 61.66, status: measured-smoke, N_req_3000: 179617}
+  T_tt_1l:        {role: 2 fakes, status: TBD, note: "ttbar semileptonic double fake: bound only"}
+  V_WZa_WWa:      {role: e->gamma, status: TBD}
+fake_scenarios: {f_jet_gamma: "1e-3 (pT/50)^-0.5 (x2 endcap) x {0.3,1,3}", f_e_gamma: [0.01, 0.02, 0.05], f_lepton_nonprompt: [3e-5, 1e-3]}

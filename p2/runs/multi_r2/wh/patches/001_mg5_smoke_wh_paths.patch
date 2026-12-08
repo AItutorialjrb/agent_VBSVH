@@ -1,0 +1,23 @@
+--- ../../../lib/scripts/mg5_smoke.sh	2026-11-03 15:25:27.000000000 +0100
++++ scripts/mg5_run_wh.sh	2026-11-08 21:36:00.261452228 +0100
+@@ -2,15 +2,16 @@
+ # Interactive smoke test (tiny runs only).  Usage: scripts/mg5_smoke.sh <card-name> <seed> [timeout_s]
+ # Runs MG5 in node-local scratch, stages small outputs (cards, logs, xsec, gridpack/LHE) to EOS work/m5/<card>/.
+ set -o pipefail
+-PROJECT=/eos/home-r/rjiang/vbs_zh_codex_starter
++PROJECT=/eos/home-r/rjiang/vbs_zh_codex_starter   # frozen ZH root: software stack only
++WH=/eos/home-r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh
+ CARD=$1; SEED=$2; TMO=${3:-900}
+ [ -n "$CARD" ] && [ -n "$SEED" ] || { echo "usage: $0 card seed [timeout]"; exit 2; }
+ SCR=${SMOKE_SCRATCH:-/tmp/$USER/vbszh_smoke}; mkdir -p "$SCR"
+-OUT=$SCR/$CARD; DEST=$PROJECT/work/m5/$CARD
++OUT=$SCR/$CARD; DEST=$WH/work/p01/$CARD
+ [ -e "$OUT" ] && { echo "scratch $OUT exists; refusing to overwrite"; exit 3; }
+ mkdir -p "$DEST"
+-source $PROJECT/scripts/setup_stack.sh >/dev/null
+-sed -e "s#OUTDIR#$OUT#g" -e "s#SEED#$SEED#g" $PROJECT/cards/phase03_smoke/$CARD.mg5 > "$DEST/$CARD.run.mg5"
++source $PROJECT/p2/lib/scripts/setup_stack.sh >/dev/null
++sed -e "s#OUTDIR#$OUT#g" -e "s#SEED#$SEED#g" $WH/cards/phase01/$CARD.mg5 > "$DEST/$CARD.run.mg5"
+ T0=$(date +%s)
+ ( cd "$SCR" && timeout "$TMO" mg5_aMC "$DEST/$CARD.run.mg5" ) > "$DEST/mg5.log" 2>&1
+ RC=$?; T1=$(date +%s)

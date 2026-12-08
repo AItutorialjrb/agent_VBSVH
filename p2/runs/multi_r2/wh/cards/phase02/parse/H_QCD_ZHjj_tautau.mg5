@@ -1,0 +1,13 @@
+# WH Phase 02 card H_QCD_ZHjj_tautau -- QCD ZHjj (2,2), Z -> tau tau in ME (tau decays in PY8; one tau -> l nu gives lepton + real MET: WH-like), H->aa in PY8; no mjj cut
+# UNVALIDATED until reports/02_background_overlap.md; OUTDIR/SEED substituted by scripts/mg5_run_p02.sh (validation) or the Phase-04 gridpack script.
+set automatic_html_opening False
+set auto_update 0
+set nb_core 4
+set run_mode 2
+set lhapdf_py3 lhapdf-config
+import model sm-no_b_mass
+define p = g u c d s b u~ c~ d~ s~ b~
+define j = g u c d s b u~ c~ d~ s~ b~
+define l+ = e+ mu+
+define l- = e- mu-
+generate p p > z h j j QCD=2 QED=2, z > ta+ ta-

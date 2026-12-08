@@ -1,0 +1,12 @@
+! EW WHjj (W->l nu in ME, H undecayed in LHE) -> force H->gamma gamma.  LHEF/seed/nEvents substituted by runner.
+! Adapted from the ZH py8_ew_zhjj_haa.cmnd (same settings; only this comment differs).
+Main:numberOfEvents = NEVENTS
+Beams:LHEF = LHEFILE
+Random:setSeed = on
+Random:seed = PYSEED
+SpaceShower:dipoleRecoil = on
+25:mayDecay = on
+25:onMode = off
+25:onIfMatch = 22 22
+HiggsSM:NLOWidths = on
+! physical B(H->gamma gamma)=0.002270 applied ONCE in the analysis ledger (conditional BR=1 here).

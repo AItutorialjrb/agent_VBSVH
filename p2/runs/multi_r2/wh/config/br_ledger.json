@@ -1,0 +1,238 @@
+{
+ "B_MG5": {
+  "e": 0.1111369896464153,
+  "mu": 0.1111369896464153,
+  "tau": 0.11105557726118381,
+  "had": 0.6668218890408283
+ },
+ "B_PDG": {
+  "e": 0.1071,
+  "mu": 0.1063,
+  "tau": 0.1138,
+  "had": 0.6741
+ },
+ "B_PDG_err": {
+  "e": 0.0016,
+  "mu": 0.0015,
+  "tau": 0.0021,
+  "had": 0.0027
+ },
+ "factors": {
+  "WF_em": 0.9600763916628328,
+  "WF_emt": 0.9816111219857542,
+  "WF_tau": 1.0247121558997596,
+  "WF_had": 1.0109146251477148,
+  "ZF_TAU": 0.981964502981146,
+  "WF_semilep": 0.9923250394230564,
+  "WF_dilep": 0.9635603948061312,
+  "BGG": 0.00227,
+  "ZF": 0.9783
+ },
+ "samples": {
+  "S_EW_WHjj_Wlnu": {
+   "factors": [
+    "WF_em",
+    "BGG"
+   ],
+   "k": 0.00217937340907463,
+   "comment": "P01"
+  },
+  "H_QCD_WHjj_Wlnu": {
+   "factors": [
+    "WF_em",
+    "BGG"
+   ],
+   "k": 0.00217937340907463,
+   "comment": "P01"
+  },
+  "I_EW_QCD_WHjj": {
+   "factors": [
+    "WF_em",
+    "BGG"
+   ],
+   "k": 0.00217937340907463,
+   "comment": "P01, signed"
+  },
+  "S_EW_WHjj_Wtau": {
+   "factors": [
+    "WF_tau",
+    "BGG"
+   ],
+   "k": 0.002326096593892454,
+   "comment": "feed-down W->tau nu (D-WH-2); tau leptonic BR is PY8's, not folded"
+  },
+  "H_QCD_WHjj_Wtau": {
+   "factors": [
+    "WF_tau",
+    "BGG"
+   ],
+   "k": 0.002326096593892454,
+   "comment": "feed-down"
+  },
+  "T_ttjj_1l": {
+   "factors": [
+    "WF_semilep"
+   ],
+   "k": 0.9923250394230564,
+   "comment": "no H; two fakes, ME jets are tags"
+  },
+  "H_VBF_Hjj": {
+   "factors": [
+    "BGG"
+   ],
+   "k": 0.00227,
+   "comment": "no V decay"
+  },
+  "H_ttH_1l": {
+   "factors": [
+    "WF_semilep",
+    "BGG"
+   ],
+   "k": 0.002252577839490338,
+   "comment": "semilep factor applied to whole sample (dilep component differs by -2.9%: uncertainty)"
+  },
+  "H_tHq_1l": {
+   "factors": [
+    "WF_emt",
+    "BGG"
+   ],
+   "k": 0.002228257246907662,
+   "comment": "one leptonic W (top decay)"
+  },
+  "H_tHW_1l": {
+   "factors": [
+    "WF_semilep",
+    "BGG"
+   ],
+   "k": 0.002252577839490338,
+   "comment": "t and W: one leptonic, one hadronic"
+  },
+  "H_QCD_ZHjj_ll": {
+   "factors": [
+    "ZF",
+    "BGG"
+   ],
+   "k": 0.0022207409999999996,
+   "comment": "Z->ee/mumu ME"
+  },
+  "B_EW_Wggjj": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": "no H"
+  },
+  "B_QCD_Wggjj": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": "no H"
+  },
+  "B_EW_WggjjFSR": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": "W->l nu gamma ME decay; ratio Gamma(l nu gamma, cuts)/Gamma_W is inside the chain; WF_emt applied as for l nu"
+  },
+  "B_QCD_WggjjFSR": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": "same"
+  },
+  "F_QCD_Wgjj": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": "fake gamma weight f applied in analysis (not a BR)"
+  },
+  "F_EW_Wgjj": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": ""
+  },
+  "F_QCD_Wgjjj": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": ""
+  },
+  "F_Wjets_4j": {
+   "factors": [
+    "WF_emt"
+   ],
+   "k": 0.9816111219857542,
+   "comment": ""
+  },
+  "T_tta_1l": {
+   "factors": [
+    "WF_semilep"
+   ],
+   "k": 0.9923250394230564,
+   "comment": "no H"
+  },
+  "T_ttaa_1l": {
+   "factors": [
+    "WF_semilep"
+   ],
+   "k": 0.9923250394230564,
+   "comment": "no H"
+  },
+  "T_tWa_1l": {
+   "factors": [
+    "WF_semilep"
+   ],
+   "k": 0.9923250394230564,
+   "comment": "no H"
+  },
+  "T_tt_1l": {
+   "factors": [
+    "WF_semilep"
+   ],
+   "k": 0.9923250394230564,
+   "comment": "no H; two fakes"
+  },
+  "Q_aajj_nplep": {
+   "factors": [],
+   "k": 1.0,
+   "comment": "no decay in ME; non-prompt lepton weight f_l (analysis)"
+  },
+  "H_QCD_ZHjj_tautau": {
+   "factors": [
+    "ZF_TAU",
+    "BGG"
+   ],
+   "k": 0.0022290594217672013,
+   "comment": "Z->tautau ME; tau decays by PY8 (leptonic BR is PY8, not folded)"
+  },
+  "F_QCD_Zgjj_ll": {
+   "factors": [
+    "ZF"
+   ],
+   "k": 0.9783,
+   "comment": "Z->ee/mumu chain, lepton lost"
+  },
+  "ZH_frozen_K_EW_ZHjj_lam_p000": {
+   "factors": [
+    "ZF",
+    "BGG"
+   ],
+   "k": 0.0022207409999999996,
+   "comment": "frozen ZH sample reuse, same ZF and BGG as ZH"
+  },
+  "ZH_frozen_B_zaajj": {
+   "factors": [
+    "ZF"
+   ],
+   "k": 0.9783,
+   "comment": "frozen ZH Zaajj, no H"
+  }
+ }
+}

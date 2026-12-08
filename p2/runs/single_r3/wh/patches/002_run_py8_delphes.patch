@@ -1,0 +1,22 @@
+1a2,3
+> # WH single_r3 copy of p2/lib/scripts/run_py8_delphes.sh (patch 002): common CP5 cmnd read from p2/lib (or $COMMON_CMND),
+> # default Delphes card = lib slim_v1 card (physics identical to stock CMS card), seed pinning unchanged.
+3d4
+< # Concatenates py8_common_CP5.cmnd + sample cmnd, runs DelphesPythia8 with the stock LCG_110 CMS card.
+5c6
+< PROJECT=${PROJECT:-/eos/home-r/rjiang/vbs_zh_codex_starter}
+---
+> LIB=${LIB:-/eos/home-r/rjiang/vbs_zh_codex_starter/p2/lib}
+7c8
+< source $PROJECT/scripts/setup_stack.sh >/dev/null
+---
+> source $LIB/scripts/setup_stack.sh >/dev/null
+11c12
+< cat $PROJECT/cards/phase03_smoke/py8_common_CP5.cmnd > "$CM"
+---
+> cat ${COMMON_CMND:-$LIB/cards/phase03_smoke/py8_common_CP5.cmnd} > "$CM"
+13,14c14
+< cp "${DELPHES_CARD:-$DELPHES_CMS_CARD}" "$W/delphes_card_CMS.tcl"   # override with DELPHES_CARD=<path>
+< # Delphes smearing seed: the stock card leaves RandomSeed=0 (clock-seeded, NOT reproducible) -> pin it to the job seed
+---
+> cp "${DELPHES_CARD:-$LIB/cards/phase04_candidates/delphes_card_CMS_slim_v1.tcl}" "$W/delphes_card_CMS.tcl"

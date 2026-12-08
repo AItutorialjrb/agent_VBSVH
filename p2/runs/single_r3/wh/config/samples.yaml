@@ -1,0 +1,42 @@
+# WH single_r3 sample registry. seed = 1e6*P + 1e5*R + 1000*idx + J ; P=2 (WH), R=6 (single_r3) -> 2 600 000 + 1000*idx + J
+# J = 0: interactive MG5 integration / gridpack build; J >= 1: condor jobs. Pythia seed = mg seed + 1e8 (lib run_job.sh).
+# role: sig | res (resonant H bkg) | cont (continuum prompt) | fake | int (signed) | syst | val (validation only)
+samples:
+  S_EW_WHjj_nodecay_nob: {idx: 1, role: val,  phase: "01"}
+  S_EW_WHjj_nodecay_5f:  {idx: 2, role: val,  phase: "01"}
+  S_EW_WHjj_lv:          {idx: 3, role: sig,  phase: "01"}
+  S_EW_WHjj_offshell:    {idx: 4, role: syst, phase: "01"}
+  H_QCD_WHjj_nodecay_nob: {idx: 5, role: val, phase: "01"}
+  H_QCD_WHjj_nodecay_5f: {idx: 6, role: val,  phase: "01"}
+  H_QCD_WHjj_lv:         {idx: 7, role: res,  phase: "01"}
+  I_WHjj_nodecay_nob:    {idx: 8, role: int,  phase: "01"}
+  S_EW_WHjj_Wp_lv:       {idx: 9, role: val,  phase: "01"}
+  S_EW_WHjj_Wp_nodecay:  {idx: 10, role: val, phase: "01"}
+  H_EW_WHjj_bcomp_nodecay: {idx: 20, role: val, phase: "02"}
+  H_EW_WHjj_bcomp_lv:    {idx: 21, role: res,  phase: "02"}
+  H_EW_WHjj_taunu:       {idx: 22, role: res,  phase: "02"}
+  H_ttH_semilep:         {idx: 23, role: res,  phase: "02"}
+  H_tHW_1l:              {idx: 24, role: res,  phase: "02"}
+  H_VBFH_nolep:          {idx: 25, role: res,  phase: "02"}
+  H_QCD_WHjj_bcomp_nodecay: {idx: 26, role: val, phase: "02"}
+  B_EW_Waajj_lv:         {idx: 30, role: cont, phase: "02"}
+  B_QCD_Waajj_lv:        {idx: 31, role: cont, phase: "02"}
+  B_QCD_Waajj_nomjj:     {idx: 32, role: aux,  phase: "02"}
+  Q_lvaa_0j:             {idx: 34, role: val,  phase: "02"}
+  Q_waa_0j:              {idx: 35, role: val,  phase: "02"}
+  F_QCD_lvajj_vbs:       {idx: 40, role: fake, phase: "02"}
+  F_QCD_lvajj_nomjj:     {idx: 41, role: aux,  phase: "02"}
+  F_EW_lvajj_vbs:        {idx: 42, role: fake, phase: "02"}
+  F_Wjj_pilot:           {idx: 43, role: fake, phase: "02"}
+  T_tta_semilep:         {idx: 50, role: fake, phase: "02"}
+  T_ttaa_semilep:        {idx: 51, role: cont, phase: "02"}
+  T_tWa_1l:              {idx: 52, role: fake, phase: "02"}
+  B_EW_Waajj_wp:         {idx: 36, role: cont, phase: "02"}
+  B_EW_Waajj_wm:         {idx: 37, role: cont, phase: "02"}
+  V_WH_0j_nodecay:       {idx: 60, role: val,  phase: "03"}
+  V_WH_0j_lv:            {idx: 61, role: val,  phase: "03"}
+  V_WH_0j_lv_bw50:       {idx: 62, role: val,  phase: "03"}
+  S_EW_WHjj_offshell_nolcut: {idx: 11, role: syst, phase: "01"}
+  Q_aajj_vbs:            {idx: 38, role: val,  phase: "02"}
+  B_QCD_lvaajj_vbs:      {idx: 39, role: cont, phase: "02"}
+  B_EW_lvaajj_vbs:       {idx: 33, role: cont, phase: "02"}

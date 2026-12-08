@@ -1,0 +1,36 @@
+# WH single_r3 Phase-01/03 smoke card: EW l nu H j j at (0,5), no W decay chain (pole-approximation check; never added to signal)
+# OUTDIR/SEED substituted by wh/scripts/mg5_smoke.sh. UNVALIDATED until wh/reports/01 or 03 says otherwise.
+set automatic_html_opening False
+set auto_update 0
+set nb_core 4
+set run_mode 2
+set lhapdf_py3 lhapdf-config
+import model sm-no_b_mass
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = ve vm
+define vl~ = ve~ vm~
+generate p p > l+ vl h j j QCD=0 QED=5
+add process p p > l- vl~ h j j QCD=0 QED=5
+output OUTDIR -nojpeg
+launch OUTDIR
+0
+set run_card ebeam1 6800
+set run_card ebeam2 6800
+set run_card pdlabel lhapdf
+set run_card lhaid 303600
+set run_card maxjetflavor 5
+set run_card asrwgtflavor 5
+set run_card use_syst False
+set run_card gridpack False
+set run_card nevents 500
+set run_card ptj 20
+set run_card etaj 5
+set run_card drjj 0.4
+set run_card drjl 0.4
+set run_card dynamical_scale_choice 3
+set run_card cut_decays False
+set run_card iseed SEED
+done

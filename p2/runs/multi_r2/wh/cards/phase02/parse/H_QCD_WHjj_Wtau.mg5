@@ -1,0 +1,17 @@
+# WH Phase 02 card H_QCD_WHjj_Wtau -- QCD W+-Hjj (2,2) with W->tau nu (feed-down of resonant QCD background)
+# UNVALIDATED until reports/02_background_overlap.md; OUTDIR/SEED substituted by scripts/mg5_run_p02.sh (validation) or the Phase-04 gridpack script.
+set automatic_html_opening False
+set auto_update 0
+set nb_core 4
+set run_mode 2
+set lhapdf_py3 lhapdf-config
+import model sm-no_b_mass
+define p = g u c d s b u~ c~ d~ s~ b~
+define j = g u c d s b u~ c~ d~ s~ b~
+define lt+ = e+ mu+ ta+
+define lt- = e- mu- ta-
+define vlt = ve vm vt
+define vlt~ = ve~ vm~ vt~
+define q = u c d s u~ c~ d~ s~
+generate p p > w+ h j j QCD=2 QED=2, w+ > ta+ vt
+add process p p > w- h j j QCD=2 QED=2, w- > ta- vt~

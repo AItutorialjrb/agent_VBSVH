@@ -1,0 +1,770 @@
+{
+ "S_EW_WHjj_Wtau": {
+  "desc": "EW W+-Hjj (0,4) with W->tau nu in ME (feed-down sample, D-WH-2); tau decays in PY8, H->aa forced in PY8",
+  "procs": [
+   "generate p p > w+ h j j QCD=0 QED=4, w+ > ta+ vt",
+   "add process p p > w- h j j QCD=0 QED=4, w- > ta- vt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "H_QCD_WHjj_Wtau": {
+  "desc": "QCD W+-Hjj (2,2) with W->tau nu (feed-down of resonant QCD background)",
+  "procs": [
+   "generate p p > w+ h j j QCD=2 QED=2, w+ > ta+ vt",
+   "add process p p > w- h j j QCD=2 QED=2, w- > ta- vt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "H_ttH_1l": {
+  "desc": "ttH, t/tbar -> b W, single-lepton (one W->l nu with l=e,mu,tau, other W->qq) and dilepton (lost lepton); H->aa forced in PY8",
+  "procs": [
+   "generate p p > t t~ h, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > q q)",
+   "add process p p > t t~ h, (t > b w+, w+ > q q), (t~ > b~ w-, w- > lt- vlt~)",
+   "add process p p > t t~ h, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > lt- vlt~)"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 0,
+   "drjj": 0,
+   "drjl": 0,
+   "draj": 0
+  }
+ },
+ "H_tHq_1l": {
+  "desc": "tHq (5F, w+w- exchange only), top -> b l nu (single lepton); H->aa in PY8",
+  "procs": [
+   "generate p p > t h j $$ w+ w-, (t > b w+, w+ > lt+ vlt)",
+   "add process p p > t~ h j $$ w+ w-, (t~ > b~ w-, w- > lt- vlt~)"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "H_tHW_1l": {
+  "desc": "tHW (5F, t~ resonance removed by $$ t~), single-lepton configs (t->lnu,W->qq) and (t->qq,W->lnu); H->aa in PY8",
+  "procs": [
+   "generate p p > t w- h $$ t~, (t > b w+, w+ > lt+ vlt), w- > q q",
+   "add process p p > t w- h $$ t~, (t > b w+, w+ > q q), w- > lt- vlt~",
+   "add process p p > t~ w+ h $$ t, (t~ > b~ w-, w- > lt- vlt~), w+ > q q",
+   "add process p p > t~ w+ h $$ t, (t~ > b~ w-, w- > q q), w+ > lt+ vlt"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 0,
+   "drjj": 0,
+   "drjl": 0,
+   "draj": 0
+  }
+ },
+ "H_QCD_ZHjj_ll": {
+  "desc": "QCD ZHjj (2,2), Z -> e e/mu mu in ME with NO lepton cuts (lost-lepton background), H->aa in PY8; no mjj cut (twin issue: ZH 64% for QCD)",
+  "procs": [
+   "generate p p > z h j j QCD=2 QED=2, z > l+ l-"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "H_VBF_Hjj": {
+  "desc": "EW (0,3) VBF H jj, H undecayed in LHE, H->aa forced in PY8; other-Higgs-mode bound with non-prompt lepton (conditional production)",
+  "procs": [
+   "generate p p > h j j QCD=0 QED=3"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "H_QCD_ZHjj_tautau": {
+  "desc": "QCD ZHjj (2,2), Z -> tau tau in ME (tau decays in PY8; one tau -> l nu gives lepton + real MET: WH-like), H->aa in PY8; no mjj cut",
+  "procs": [
+   "generate p p > z h j j QCD=2 QED=2, z > ta+ ta-"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "B_EW_Wggjj_biased": {
+  "desc": "EW (0,5) W gamma gamma jj, 4F, W->l nu (e,mu,tau) in ME, VBS-biased generation mmjj>400",
+  "procs": [
+   "generate p p > w+ a a j j QCD=0 QED=5, w+ > lt+ vlt",
+   "add process p p > w- a a j j QCD=0 QED=5, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmaa": 100,
+   "mmaamax": 170,
+   "mmjj": 400
+  }
+ },
+ "B_QCD_Wggjj_biased": {
+  "desc": "QCD (2,3) W gamma gamma jj, 5F, W->l nu (e,mu,tau) in ME, VBS-biased generation mmjj>400",
+  "procs": [
+   "generate p p > w+ a a j j QCD=2 QED=3, w+ > lt+ vlt",
+   "add process p p > w- a a j j QCD=2 QED=3, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmaa": 100,
+   "mmaamax": 170,
+   "mmjj": 400
+  }
+ },
+ "B_EW_Wggjj_nomjj": {
+  "desc": "EW (0,5) W gamma gamma jj, 4F, W->l nu (e,mu,tau) in ME, no mmjj cut (twin)",
+  "procs": [
+   "generate p p > w+ a a j j QCD=0 QED=5, w+ > lt+ vlt",
+   "add process p p > w- a a j j QCD=0 QED=5, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmaa": 100,
+   "mmaamax": 170,
+   "mmjj": 0
+  }
+ },
+ "B_QCD_Wggjj_nomjj": {
+  "desc": "QCD (2,3) W gamma gamma jj, 5F, W->l nu (e,mu,tau) in ME, no mmjj cut (twin)",
+  "procs": [
+   "generate p p > w+ a a j j QCD=2 QED=3, w+ > lt+ vlt",
+   "add process p p > w- a a j j QCD=2 QED=3, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmaa": 100,
+   "mmaamax": 170,
+   "mmjj": 0
+  }
+ },
+ "B_EW_WggjjFSR_biased": {
+  "desc": "EW (0,4)xFSR: W a j j with W -> l nu a in the decay chain (photon from W decay), cut_decays True, mmjj>400",
+  "procs": [
+   "generate p p > w+ a j j QCD=0 QED=4, w+ > lt+ vlt a",
+   "add process p p > w- a j j QCD=0 QED=4, w- > lt- vlt~ a"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "True",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmaa": 100,
+   "mmaamax": 170,
+   "ptl": 10,
+   "etal": 2.5,
+   "mmjj": 400
+  }
+ },
+ "B_QCD_WggjjFSR_biased": {
+  "desc": "QCD (2,2)xFSR: W a j j with W -> l nu a in the decay chain, cut_decays True, mmjj>400",
+  "procs": [
+   "generate p p > w+ a j j QCD=2 QED=2, w+ > lt+ vlt a",
+   "add process p p > w- a j j QCD=2 QED=2, w- > lt- vlt~ a"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "True",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmaa": 100,
+   "mmaamax": 170,
+   "ptl": 10,
+   "etal": 2.5,
+   "mmjj": 400
+  }
+ },
+ "F_QCD_Wgjj_biased": {
+  "desc": "QCD (2,2) W gamma jj, W->l nu (e,mu,tau); fake photon from jet in Delphes; mmjj>400",
+  "procs": [
+   "generate p p > w+ a j j QCD=2 QED=2, w+ > lt+ vlt",
+   "add process p p > w- a j j QCD=2 QED=2, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmjj": 400
+  }
+ },
+ "F_EW_Wgjj_biased": {
+  "desc": "EW (0,4) W gamma jj, 4F, W->l nu; fake photon from jet in Delphes; mmjj>400",
+  "procs": [
+   "generate p p > w+ a j j QCD=0 QED=4, w+ > lt+ vlt",
+   "add process p p > w- a j j QCD=0 QED=4, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmjj": 400
+  }
+ },
+ "F_QCD_Wgjj_nomjj": {
+  "desc": "QCD (2,2) W gamma jj, W->l nu (e,mu,tau); fake photon from jet in Delphes; no mmjj cut (twin)",
+  "procs": [
+   "generate p p > w+ a j j QCD=2 QED=2, w+ > lt+ vlt",
+   "add process p p > w- a j j QCD=2 QED=2, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmjj": 0
+  }
+ },
+ "F_EW_Wgjj_nomjj": {
+  "desc": "EW (0,4) W gamma jj, 4F, W->l nu; fake photon from jet in Delphes; no mmjj cut (twin)",
+  "procs": [
+   "generate p p > w+ a j j QCD=0 QED=4, w+ > lt+ vlt",
+   "add process p p > w- a j j QCD=0 QED=4, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmjj": 0
+  }
+ },
+ "F_QCD_Wgjjj": {
+  "desc": "QCD (3,2) W gamma jjj, fixed order, W->l nu: 3-jet topology (2 VBS tags + 1 jet faking a photon); no mjj cut (all-pair cut would remove fake-source pair)",
+  "procs": [
+   "generate p p > w+ a j j j QCD=3 QED=2, w+ > lt+ vlt",
+   "add process p p > w- a j j j QCD=3 QED=2, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 25,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "F_Wjets_4j": {
+  "desc": "QCD (4,0..) W + 4 jets, W->l nu; two jets fake photons, two are VBS tags; no mjj cut; bound/production candidate",
+  "procs": [
+   "generate p p > w+ j j j j QCD=4, w+ > lt+ vlt",
+   "add process p p > w- j j j j QCD=4, w- > lt- vlt~"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 25,
+   "etaj": 5,
+   "drjj": 0.4
+  }
+ },
+ "T_tta_1l": {
+  "desc": "ttbar gamma, single lepton (one W->l nu e,mu,tau, other W->qq) + dilepton lost-lepton; photon from ME only",
+  "procs": [
+   "generate p p > t t~ a, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > q q)",
+   "add process p p > t t~ a, (t > b w+, w+ > q q), (t~ > b~ w-, w- > lt- vlt~)",
+   "add process p p > t t~ a, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > lt- vlt~)"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 0,
+   "drjj": 0,
+   "drjl": 0,
+   "draj": 0,
+   "pta": 15,
+   "etaa": 2.5,
+   "draa": 0,
+   "dral": 0
+  }
+ },
+ "T_ttaa_1l": {
+  "desc": "ttbar gamma gamma, single lepton + dilepton; mmaa 90-190 (ZH)",
+  "procs": [
+   "generate p p > t t~ a a, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > q q)",
+   "add process p p > t t~ a a, (t > b w+, w+ > q q), (t~ > b~ w-, w- > lt- vlt~)",
+   "add process p p > t t~ a a, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > lt- vlt~)"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 0,
+   "drjj": 0,
+   "drjl": 0,
+   "draj": 0,
+   "pta": 15,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "dral": 0,
+   "mmaa": 90,
+   "mmaamax": 190
+  }
+ },
+ "T_tWa_1l": {
+  "desc": "t W gamma (DR: $$ t~ / $$ t), single-lepton configs",
+  "procs": [
+   "generate p p > t w- a $$ t~, (t > b w+, w+ > lt+ vlt), w- > q q",
+   "add process p p > t w- a $$ t~, (t > b w+, w+ > q q), w- > lt- vlt~",
+   "add process p p > t~ w+ a $$ t, (t~ > b~ w-, w- > lt- vlt~), w+ > q q",
+   "add process p p > t~ w+ a $$ t, (t~ > b~ w-, w- > q q), w+ > lt+ vlt"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 0,
+   "drjj": 0,
+   "drjl": 0,
+   "draj": 0,
+   "pta": 15,
+   "etaa": 2.5,
+   "draa": 0,
+   "dral": 0
+  }
+ },
+ "T_tt_1l": {
+  "desc": "ttbar single lepton (two jets faking photons); bound / filtered-production candidate",
+  "procs": [
+   "generate p p > t t~, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > q q)",
+   "add process p p > t t~, (t > b w+, w+ > q q), (t~ > b~ w-, w- > lt- vlt~)"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 0,
+   "drjj": 0,
+   "drjl": 0,
+   "draj": 0
+  }
+ },
+ "T_ttjj_1l": {
+  "desc": "ttbar + 2 ME jets (QCD 4), single lepton (W->l nu one side, W->qq other); two jets fake photons, ME jets are VBS tags; no mmjj cut",
+  "procs": [
+   "generate p p > t t~ j j QCD=4 QED=0, (t > b w+, w+ > lt+ vlt), (t~ > b~ w-, w- > q q)",
+   "add process p p > t t~ j j QCD=4 QED=0, (t > b w+, w+ > q q), (t~ > b~ w-, w- > lt- vlt~)"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "ptj": 25,
+   "etaj": 5,
+   "drjj": 0.4,
+   "drjl": 0,
+   "draj": 0
+  }
+ },
+ "Q_aajj_nplep": {
+  "desc": "QCD (2,..) gamma gamma j j, VBS-biased; non-prompt lepton applied as event weight f_l (bound)",
+  "procs": [
+   "generate p p > a a j j QCD=2 QED=2"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmaa": 100,
+   "mmaamax": 170,
+   "mmjj": 400
+  }
+ },
+ "F_QCD_Zgjj_ll_biased": {
+  "desc": "QCD (2,2) Z gamma jj, Z->ee/mumu in ME chain with NO lepton cuts (lost lepton) + fake photon; mmjj>400",
+  "procs": [
+   "generate p p > z a j j QCD=2 QED=2, z > l+ l-"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmjj": 400
+  }
+ },
+ "F_QCD_Zgjj_ll_nomjj": {
+  "desc": "QCD (2,2) Z gamma jj, Z->ee/mumu in ME chain with NO lepton cuts (lost lepton) + fake photon; no mmjj cut (twin)",
+  "procs": [
+   "generate p p > z a j j QCD=2 QED=2, z > l+ l-"
+  ],
+  "cuts": {
+   "ebeam1": 6800,
+   "ebeam2": 6800,
+   "pdlabel": "lhapdf",
+   "lhaid": 303600,
+   "maxjetflavor": 5,
+   "asrwgtflavor": 5,
+   "use_syst": "True",
+   "dynamical_scale_choice": 3,
+   "cut_decays": "False",
+   "gridpack": "True",
+   "nevents": 2000,
+   "pta": 25,
+   "etaa": 2.5,
+   "draa": 0.4,
+   "draj": 0.4,
+   "dral": 0.4,
+   "ptj": 20,
+   "etaj": 5,
+   "drjj": 0.4,
+   "mmjj": 0
+  }
+ }
+}

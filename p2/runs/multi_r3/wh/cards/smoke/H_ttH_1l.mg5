@@ -1,0 +1,38 @@
+# H_ttH_1l: H_ttH_1l: single-lepton ttbar+X, t decays in ME
+# UNVALIDATED until reports/03_generation_validation.md says otherwise (multi_r3 WH).
+set automatic_html_opening False
+set auto_update 0
+set nb_core 4
+set run_mode 2
+set lhapdf_py3 lhapdf-config
+import model sm-no_b_mass
+define p = g u c d s b u~ c~ d~ s~ b~
+define j = g u c d s b u~ c~ d~ s~ b~
+define q = u c d s u~ c~ d~ s~
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = ve vm
+define vl~ = ve~ vm~
+generate p p > t t~ h, (t > b w+, w+ > l+ vl), (t~ > b~ w-, w- > q q)
+add process p p > t t~ h, (t > b w+, w+ > q q), (t~ > b~ w-, w- > l- vl~)
+output OUTDIR -nojpeg
+launch OUTDIR
+0
+set run_card ebeam1 6800
+set run_card ebeam2 6800
+set run_card pdlabel lhapdf
+set run_card lhaid 303600
+set run_card maxjetflavor 5
+set run_card asrwgtflavor 5
+set run_card use_syst True
+set run_card dynamical_scale_choice 3
+set run_card ptj 0
+set run_card drjj 0
+set run_card draj 0
+set run_card dral 0
+set run_card drjl 0
+set run_card cut_decays False
+set run_card gridpack False
+set run_card nevents 300
+set run_card iseed SEED
+done

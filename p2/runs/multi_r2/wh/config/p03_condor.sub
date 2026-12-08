@@ -1,0 +1,46 @@
+universe = vanilla
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+executable = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/scripts/condor/p03_job.sh
+arguments = $(card) $(gseed) $(eseed) $(cmnd) $(nev) $(out) $(ncore) $(kf) 1
+transfer_input_files = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/setup_stack.sh, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/condor/make_gridpack.sh, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/condor/run_job.sh, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/run_py8_delphes.sh, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/slim_gentruth.py, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/cards/phase03_smoke/py8_common_CP5.cmnd, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/cards/phase04_candidates/delphes_card_CMS_slim_v1.tcl, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/cards/phase03/$(cmnd), /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/cards/phase02/prod/$(card).mg5
+output = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor_logs/$(card).out
+error = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor_logs/$(card).err
+log = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor_logs/p03.log
+request_cpus = $(ncore)
+request_memory = $(mem)
+request_disk = 20000000
++JobFlavour = "$(flav)"
+max_retries = 0
+queue card, gseed, eseed, cmnd, nev, kf, ncore, mem, flav, out from (
+  S_EW_WHjj_Wlnu 2201000 2201999 py8_ew_haa.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/S_EW_WHjj_Wlnu
+  S_EW_WHjj_Wtau 2204000 2204999 py8_ew_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/S_EW_WHjj_Wtau
+  H_QCD_WHjj_Wlnu 2202000 2202999 py8_qcd_haa.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_QCD_WHjj_Wlnu
+  H_QCD_WHjj_Wtau 2205000 2205999 py8_qcd_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_QCD_WHjj_Wtau
+  H_QCD_ZHjj_ll 2209000 2209999 py8_qcd_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_QCD_ZHjj_ll
+  H_QCD_ZHjj_tautau 2261000 2261999 py8_qcd_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_QCD_ZHjj_tautau
+  H_VBF_Hjj 2229000 2229999 py8_ew_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_VBF_Hjj
+  H_ttH_1l 2206000 2206999 py8_qcd_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_ttH_1l
+  H_tHq_1l 2207000 2207999 py8_qcd_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_tHq_1l
+  H_tHW_1l 2208000 2208999 py8_qcd_haa.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/H_tHW_1l
+  B_EW_Wggjj_biased 2210000 2210999 py8_generic_dipole.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/B_EW_Wggjj_biased
+  B_EW_Wggjj_nomjj 2211000 2211999 py8_generic_dipole.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/B_EW_Wggjj_nomjj
+  B_QCD_Wggjj_biased 2212000 2212999 py8_generic.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/B_QCD_Wggjj_biased
+  B_QCD_Wggjj_nomjj 2213000 2213999 py8_generic.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/B_QCD_Wggjj_nomjj
+  B_EW_WggjjFSR_biased 2214000 2214999 py8_generic_dipole.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/B_EW_WggjjFSR_biased
+  B_QCD_WggjjFSR_biased 2215000 2215999 py8_generic.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/B_QCD_WggjjFSR_biased
+  F_QCD_Wgjj_biased 2216000 2216999 py8_generic.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_QCD_Wgjj_biased
+  F_QCD_Wgjj_nomjj 2217000 2217999 py8_generic.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_QCD_Wgjj_nomjj
+  F_EW_Wgjj_biased 2218000 2218999 py8_generic_dipole.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_EW_Wgjj_biased
+  F_EW_Wgjj_nomjj 2219000 2219999 py8_generic_dipole.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_EW_Wgjj_nomjj
+  F_QCD_Wgjjj 2220000 2220999 py8_generic.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_QCD_Wgjjj
+  F_Wjets_4j 2221000 2221999 py8_generic.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_Wjets_4j
+  T_tta_1l 2222000 2222999 py8_generic.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/T_tta_1l
+  T_ttaa_1l 2223000 2223999 py8_generic.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/T_ttaa_1l
+  T_tWa_1l 2224000 2224999 py8_generic.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/T_tWa_1l
+  T_tt_1l 2225000 2225999 py8_generic.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/T_tt_1l
+  T_ttjj_1l 2260000 2260999 py8_generic.cmnd 2000 0 8 16000 tomorrow /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/T_ttjj_1l
+  Q_aajj_nplep 2226000 2226999 py8_generic.cmnd 2000 0 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/Q_aajj_nplep
+  F_QCD_Zgjj_ll_biased 2227000 2227999 py8_generic.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_QCD_Zgjj_ll_biased
+  F_QCD_Zgjj_ll_nomjj 2228000 2228999 py8_generic.cmnd 2000 1 8 16000 workday /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/multi_r2/wh/work/p03/condor/F_QCD_Zgjj_ll_nomjj
+)

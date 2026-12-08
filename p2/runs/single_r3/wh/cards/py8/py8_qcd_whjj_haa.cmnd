@@ -1,0 +1,11 @@
+! QCD WHjj or other H sample (W/t decays in ME, H undecayed in LHE) -> force H->gamma gamma.  LHEF/seed/nEvents substituted by runner.
+Main:numberOfEvents = NEVENTS
+Beams:LHEF = LHEFILE
+Random:setSeed = on
+Random:seed = PYSEED
+! default global recoil for QCD-induced sample (D8)
+25:mayDecay = on
+25:onMode = off
+25:onIfMatch = 22 22
+HiggsSM:NLOWidths = on
+! physical B(H->gamma gamma)=0.002270 applied ONCE in the analysis ledger (conditional BR=1 here).

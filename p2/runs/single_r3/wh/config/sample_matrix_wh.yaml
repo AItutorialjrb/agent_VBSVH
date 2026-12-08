@@ -1,0 +1,29 @@
+# WH single_r3 sample matrix (Phase 02). sigma = gridpack integration [fb] (generator cuts, MG5 BR in chain); k from wh/scripts/ledger.py
+# N_req = max(50k, sigma*k*3000 fb^-1) (handoff §1). Single arm: design record only, no bulk production.
+samples:
+  S_EW_WHjj_lv: {decay: "W->e/mu nu in MG5 chain", h: "H->gg forced PY8 (cond. BR 1)", factors: ['WF', 'BGG'], k: 0.00217937, sigma_fb: 13.790000000000001, sigma_err_fb: 0.03069, N_required: 50000}
+  H_QCD_WHjj_lv: {decay: "W->e/mu nu in MG5 chain", h: "H->gg forced PY8", factors: ['WF', 'BGG'], k: 0.00217937, sigma_fb: 58.6, sigma_err_fb: 0.1851, N_required: 50000}
+  H_EW_WHjj_bcomp_lv: {decay: "W->e/mu nu in MG5 chain (t->Wb inside ME, BR(t->Wb)=1)", h: "H->gg forced PY8", factors: ['WF', 'BGG'], k: 0.00217937, sigma_fb: 14.540000000000001, sigma_err_fb: 0.07050000000000001, N_required: 50000}
+  H_EW_WHjj_taunu: {decay: "W->tau nu in MG5 chain, tau decays PY8 (BR 1 inclusive)", h: "H->gg forced PY8", factors: ['WF_TAU', 'BGG'], k: 0.00232439, sigma_fb: 6.831, sigma_err_fb: 0.02334, N_required: 50000}
+  H_ttH_semilep: {decay: "t->b W, one W->l nu (e,mu,tau), one W->qq' in MG5", h: "H->gg forced PY8", factors: ['WF3', 'WF_HAD', 'BGG'], k: 0.00225203, sigma_fb: 161.8, sigma_err_fb: 0.328, N_required: 50000}
+  H_tHW_1l: {decay: "one W->l nu (e,mu,tau), one W->qq' in MG5", h: "H->gg forced PY8", factors: ['WF3', 'WF_HAD', 'BGG'], k: 0.00225203, sigma_fb: 7.043, sigma_err_fb: 0.01366, N_required: 50000}
+  H_VBFH_nolep: {decay: "no W decay (V->jj inside ME)", h: "H->gg forced PY8", factors: ['BGG'], k: 0.00227, sigma_fb: 4152.0, sigma_err_fb: 21.28, N_required: 50000}
+  B_EW_Waajj_wp: {decay: "W->e/mu nu in MG5 chain", h: "no H", factors: ['WF'], k: 0.960076, sigma_fb: 0.129, sigma_err_fb: 0.0001897, N_required: 50000}
+  B_EW_Waajj_wm: {decay: "W->e/mu nu in MG5 chain", h: "no H", factors: ['WF'], k: 0.960076, sigma_fb: 0.0737, sigma_err_fb: 0.0001553, N_required: 50000}
+  B_QCD_Waajj_lv: {decay: "W->e/mu nu in MG5 chain", h: "no H", factors: ['WF'], k: 0.960076, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  B_QCD_Waajj_nomjj: {decay: "W->e/mu nu in MG5 chain", h: "no H", factors: ['WF'], k: 0.960076, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  F_QCD_lvajj_vbs: {decay: "l nu in ME (no chain; off-shell W, BR inside ME)", h: "no H", factors: ['one'], k: 1, sigma_fb: 696.0, sigma_err_fb: 0.9473, N_required: 2088000}
+  F_QCD_lvajj_nomjj: {decay: "l nu in ME (no chain)", h: "no H", factors: ['one'], k: 1, sigma_fb: 6381.0, sigma_err_fb: 9.355, N_required: 19143000}
+  F_EW_lvajj_vbs: {decay: "l nu in ME (no chain)", h: "no H", factors: ['one'], k: 1, sigma_fb: 81.94999999999999, sigma_err_fb: 0.11069999999999999, N_required: 245850}
+  F_Wjj_pilot: {decay: "W->e/mu nu in MG5 chain", h: "no H", factors: ['WF'], k: 0.960076, sigma_fb: 3446000.0, sigma_err_fb: 19330.0, N_required: 9925270613}
+  T_tta_semilep: {decay: "one W->l nu (e,mu,tau), one W->qq' in MG5", h: "no H", factors: ['WF3', 'WF_HAD'], k: 0.992083, sigma_fb: 773.1, sigma_err_fb: 1.564, N_required: 2300938}
+  T_ttaa_semilep: {decay: "one W->l nu (e,mu,tau), one W->qq' in MG5", h: "no H", factors: ['WF3', 'WF_HAD'], k: 0.992083, sigma_fb: 0.8685999999999999, sigma_err_fb: 0.001658, N_required: 50000}
+  T_tWa_1l: {decay: "one W->l nu (e,mu,tau), one W->qq' in MG5", h: "no H", factors: ['WF3', 'WF_HAD'], k: 0.992083, sigma_fb: 118.1, sigma_err_fb: 0.2263, N_required: 351495}
+  ZH:S_EW_ZHjj: {decay: "Z->ee/mumu in MG5 chain", h: "H->gg forced PY8", factors: ['ZF', 'BGG'], k: 0.00222074, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  ZH:H_QCD_ZHjj: {decay: "Z->ee/mumu in MG5 chain", h: "H->gg forced PY8", factors: ['ZF', 'BGG'], k: 0.00222074, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  ZH:H_ggZH: {decay: "Z->ee/mumu forced PY8", h: "H->gg forced PY8", factors: ['BR_ZLL', 'BGG'], k: 0.000152757, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  ZH:H_ttH_dilep: {decay: "both t->b l nu (e,mu) in MG5", h: "H->gg forced PY8", factors: ['WF2', 'BGG'], k: 0.00209237, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  ZH:H_ZH_tautau: {decay: "Z->tautau in MG5", h: "H->gg forced PY8", factors: ['BGG'], k: 0.00227, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  ZH:B_Zaajj_vbs: {decay: "Z->ee/mumu in MG5 chain", h: "no H", factors: ['ZF'], k: 0.9783, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  ZH:T_tta_dilep: {decay: "both W->l nu (e,mu) in MG5", h: "no H", factors: ['WF2'], k: 0.921747, sigma_fb: null, sigma_err_fb: null, N_required: None}
+  ZH:T_tWa_dilep: {decay: "both W->l nu (e,mu) in MG5", h: "no H", factors: ['WF2'], k: 0.921747, sigma_fb: null, sigma_err_fb: null, N_required: None}

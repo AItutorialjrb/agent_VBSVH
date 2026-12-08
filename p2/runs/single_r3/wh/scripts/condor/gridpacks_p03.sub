@@ -1,0 +1,37 @@
+# WH single_r3 Phase-03 gridpack builds (wrapper: p2/lib/scripts/condor/make_gridpack.sh, unmodified). Seeds: SPEC_G0 §3.4, J=900.
+# Submit: bash -lc 'module load lxbatch/eossubmit; cd /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/scripts/condor; condor_submit gridpacks_p03.sub'
+universe     = vanilla
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+executable   = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/condor/make_gridpack.sh
+arguments    = $(card) $(gseed) /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/gridpacks $(ncore)
+transfer_input_files = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/lib/scripts/setup_stack.sh, /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/cards/gridpack/$(card).mg5
+output       = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/condor/gp_$(card).out
+error        = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/condor/gp_$(card).err
+log          = /eos/user/r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh/work/condor/gridpacks_p03.log
+request_cpus   = $(ncore)
+request_memory = $(mem)
+request_disk   = 20000000
++JobFlavour  = "$(flav)"
++JobBatchName = "whs3_gp"
+max_retries  = 1
+queue card, gseed, ncore, mem, flav from (
+  S_EW_WHjj_lv 2603900 4 8000 longlunch
+  H_QCD_WHjj_lv 2607900 4 8000 longlunch
+  H_EW_WHjj_bcomp_lv 2621900 4 8000 longlunch
+  H_EW_WHjj_taunu 2622900 4 8000 longlunch
+  H_ttH_semilep 2623900 4 8000 longlunch
+  H_tHW_1l 2624900 4 8000 longlunch
+  H_VBFH_nolep 2625900 4 8000 longlunch
+  F_Wjj_pilot 2643900 4 8000 longlunch
+  T_tta_semilep 2650900 4 8000 longlunch
+  T_ttaa_semilep 2651900 4 8000 longlunch
+  T_tWa_1l 2652900 4 8000 longlunch
+  F_QCD_lvajj_vbs 2640900 8 16000 workday
+  F_QCD_lvajj_nomjj 2641900 8 16000 workday
+  F_EW_lvajj_vbs 2642900 8 16000 workday
+  B_QCD_Waajj_lv 2631900 8 16000 workday
+  B_QCD_Waajj_nomjj 2632900 8 16000 workday
+  B_EW_Waajj_wp 2636900 16 32000 tomorrow
+  B_EW_Waajj_wm 2637900 16 32000 tomorrow
+)

@@ -1,0 +1,39 @@
+2,3c2,5
+< # Interactive smoke test (tiny runs only).  Usage: scripts/mg5_smoke.sh <card-name> <seed> [timeout_s]
+< # Runs MG5 in node-local scratch, stages small outputs (cards, logs, xsec, gridpack/LHE) to EOS work/m5/<card>/.
+---
+> # WH single_r3 interactive smoke runner (tiny runs only). Adapted from p2/lib/scripts/mg5_smoke.sh (patch 001):
+> #   card dir = wh/cards/smoke, staging dir = wh/work/m5/<card>, setup from p2/lib (read-only), PROJECT kept = ZH root
+> #   (only for MG5 install path), scratch in node-local /tmp/$USER/whs3_smoke.
+> # Usage: mg5_smoke.sh <card-name> <seed> [timeout_s]
+5c7,8
+< PROJECT=/eos/home-r/rjiang/vbs_zh_codex_starter
+---
+> RUN=/eos/home-r/rjiang/vbs_zh_codex_starter/p2/runs/single_r3/wh
+> LIB=/eos/home-r/rjiang/vbs_zh_codex_starter/p2/lib
+8,9c11,12
+< SCR=${SMOKE_SCRATCH:-/tmp/$USER/vbszh_smoke}; mkdir -p "$SCR"
+< OUT=$SCR/$CARD; DEST=$PROJECT/work/m5/$CARD
+---
+> SCR=${SMOKE_SCRATCH:-/tmp/$USER/whs3_smoke}; mkdir -p "$SCR"
+> OUT=$SCR/$CARD; DEST=$RUN/work/m5/$CARD
+10a14
+> [ -e "$DEST/status.txt" ] && { echo "$DEST/status.txt exists; refusing to overwrite"; exit 3; }
+12,13c16,17
+< source $PROJECT/scripts/setup_stack.sh >/dev/null
+< sed -e "s#OUTDIR#$OUT#g" -e "s#SEED#$SEED#g" $PROJECT/cards/phase03_smoke/$CARD.mg5 > "$DEST/$CARD.run.mg5"
+---
+> source $LIB/scripts/setup_stack.sh >/dev/null
+> sed -e "s#OUTDIR#$OUT#g" -e "s#SEED#$SEED#g" $RUN/cards/smoke/$CARD.mg5 > "$DEST/$CARD.run.mg5"
+18d21
+< # stage small outputs
+21,22c24,27
+< ls "$OUT"/SubProcesses/P*/ -d 2>/dev/null | wc -l > "$DEST/n_subproc_dirs.txt"
+< for f in "$OUT"/Events/run_01*/*banner.txt "$OUT"/Events/run_01*/*.lhe.gz "$OUT"/crossx.html "$OUT"/HTML/run_01*/results.html; do [ -f "$f" ] && cp "$f" "$DEST/"; done
+---
+> ls -d "$OUT"/SubProcesses/P*/ 2>/dev/null | wc -l > "$DEST/n_subproc_dirs.txt"
+> # diagram count: sum over matrix*.f "DIAGRAM" headers is unreliable; use the generate-step log line
+> grep -E "Total: .* processes with .* diagrams|processes with .* diagrams generated" "$DEST/mg5.log" > "$DEST/diagrams.txt"
+> for f in "$OUT"/Events/run_01*/*banner.txt "$OUT"/Events/run_01*/*.lhe.gz; do [ -f "$f" ] && cp "$f" "$DEST/"; done
+24a30
+> [ "${KEEP_SCRATCH:-0}" = 1 ] || rm -rf "$OUT"

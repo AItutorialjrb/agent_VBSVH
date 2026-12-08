@@ -33,3 +33,13 @@ __pycache__/
 
 # raw agent transcripts (backup on EOS only; derived metrics are versioned)
 /metrics/raw/
+# release hygiene (2026-12-08)
+rjiang.cc
+krb5cc*
+*.keytab
+/p2/_to_delete/
+/p2/software/
+/p2/runs/multi_r1/wh/*.log
+/p2/runs/multi_r1/wh/out.json
+/p2/runs/multi_r1/wh/py.py
+/release/

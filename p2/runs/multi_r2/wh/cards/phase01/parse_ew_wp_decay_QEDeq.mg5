@@ -1,0 +1,15 @@
+# WH Phase 01 parse-audit card (generate+display only; no output/launch)
+set automatic_html_opening False
+set auto_update 0
+set nb_core 4
+set run_mode 2
+set lhapdf_py3 lhapdf-config
+import model sm-no_b_mass
+define p = g u c d s b u~ c~ d~ s~ b~
+define j = g u c d s b u~ c~ d~ s~ b~
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = ve vm
+define vl~ = ve~ vm~
+generate p p > w+ h j j QCD=0 QED==4, w+ > l+ vl
+display processes
