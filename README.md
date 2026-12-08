@@ -25,7 +25,12 @@ The analysis was planned and executed by AI coding agents (Codex, Claude Code) o
 
 ## Data
 Monte Carlo samples: https://huggingface.co/datasets/Ruobingjiang/agent_VBSVH-samples
-(private until publication).
+(private until publication). Paths in the dataset mirror this repository, so code paths
+resolve after replacing the base directory:
+- `gridpacks/` – MadGraph5_aMC@NLO gridpacks (`SHA256SUMS` included); on EOS: `production/gridpacks/`
+- `production/final/`, `production/v1/` – ZH samples (Delphes ROOT + metadata; per-job logs omitted)
+- `p2/runs/multi_r1/wh/work/` – WH canonical run: skimmed arrays (npz/npy), metadata, statistics inputs
+- `p2/runs/{single_r1,single_r2,single_r3,multi_r2,multi_r3}/wh/work/` – other WH runs (npz/npy/json/root only)
 
 ## Paths
 Scripts and logs keep the original absolute paths under `/eos/home-r/rjiang/vbs_zh_codex_starter`
