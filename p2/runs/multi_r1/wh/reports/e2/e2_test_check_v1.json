@@ -1,0 +1,106 @@
+{
+ "D_QCD_Wajj_Wlva": {
+  "n_lhe": 2000,
+  "n_delphes": 2000,
+  "seed": 2810101,
+  "gridpack_sha256": "8d1fed8a3a652acb3fff3727fe234f4df358e698e6bb946c88ac633fd5ad3fa9",
+  "sigma_py8_pb": 0.004439,
+  "sigma_py8_err_pb": 1.917e-11,
+  "lhe_init_lines": [
+   [
+    0.002125428,
+    1.649961e-05,
+    0.004439223,
+    2.0
+   ],
+   [
+    0.002312276,
+    1.639429e-05,
+    0.004439223,
+    1.0
+   ]
+  ],
+  "sigma_lhe_pb": 0.004437704,
+  "sigma_lhe_err_pb": 2.32596189727218e-05,
+  "sigma_lhe_events_mean_w_pb": 0.004439222700000001,
+  "sigma_delphes_sumw_over_N_pb": 0.00443922309204936,
+  "py8_over_lhe": 1.0002920429122808,
+  "delphes_over_lhe": 1.0003423148658317,
+  "lhe_events": 2000,
+  "lhe_events_bad_photon_structure": 0,
+  "lhe_W_lepton_flavours": {
+   "11": 1025,
+   "13": 975
+  },
+  "frac_decay_photon_matched_prompt": 0.561,
+  "frac_prod_photon_matched_prompt": 0.518,
+  "frac_both_matched_prompt": 0.3775,
+  "n_prompt_photons_hist": [
+   170,
+   1239,
+   584,
+   7
+  ],
+  "dR_lep_decayphoton_quantiles": [
+   0.10004621574024594,
+   0.10922948982721091,
+   0.1676472220101833,
+   0.29533108836485694,
+   0.5736342826292959
+  ],
+  "job_done_ok": true,
+  "PASS": false
+ },
+ "D_EW_Wajj_Wlva": {
+  "n_lhe": 2000,
+  "n_delphes": 2000,
+  "seed": 2811101,
+  "gridpack_sha256": "d61dd4e5aa3b3eff6530545b77f5b97cbf30fe05b68e5db0248bce155ec0f841",
+  "sigma_py8_pb": 0.00016810000000000002,
+  "sigma_py8_err_pb": 1.682e-07,
+  "lhe_init_lines": [
+   [
+    7.272338e-05,
+    5.886528e-07,
+    0.0001682664,
+    2.0
+   ],
+   [
+    9.519636e-05,
+    6.201633e-07,
+    0.0001682664,
+    1.0
+   ]
+  ],
+  "sigma_lhe_pb": 0.00016791974000000001,
+  "sigma_lhe_err_pb": 8.550524180509227e-07,
+  "sigma_lhe_events_mean_w_pb": 0.00016809809364000007,
+  "sigma_delphes_sumw_over_N_pb": 0.00016809806402307004,
+  "py8_over_lhe": 1.001073489037084,
+  "delphes_over_lhe": 1.0010619598569532,
+  "lhe_events": 2000,
+  "lhe_events_bad_photon_structure": 342,
+  "lhe_W_lepton_flavours": {
+   "11": 830,
+   "13": 828
+  },
+  "frac_decay_photon_matched_prompt": 0.795,
+  "frac_prod_photon_matched_prompt": 0.798,
+  "frac_both_matched_prompt": 0.7705,
+  "n_prompt_photons_hist": [
+   106,
+   1163,
+   714,
+   17
+  ],
+  "dR_lep_decayphoton_quantiles": [
+   0.1001649599417355,
+   0.11105258767486909,
+   0.1794089375661614,
+   0.31882136052953947,
+   0.6487706788753497
+  ],
+  "job_done_ok": true,
+  "PASS": false
+ }
+}

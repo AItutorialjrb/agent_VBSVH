@@ -1,0 +1,3 @@
+card=E2_close_A seed=2801100 rc=0 wall_s=90 host=lxplus993.cern.ch utc=2026-12-22T17:17:36Z
+     Cross-section :   0.001213 +- 1.132e-05 pb
+     Nb of events :  2000

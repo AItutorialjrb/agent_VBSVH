@@ -1,0 +1,37 @@
+{
+ "D_QCD_Wajj_Wlva": {
+  "files": 400,
+  "missing_root": [],
+  "missing_gen": [],
+  "extra": [],
+  "n_json": 100,
+  "dup_json": 0,
+  "N_lhe": 199865,
+  "N_delphes": 199865,
+  "bad_count_seeds": [
+   2810212,
+   2810222
+  ],
+  "done_ok": 100,
+  "gridpack_sha": [
+   "8d1fed8a3a652acb3fff3727fe234f4df358e698e6bb946c88ac633fd5ad3fa9"
+  ],
+  "size_GB": 0.515
+ },
+ "D_EW_Wajj_Wlva": {
+  "files": 200,
+  "missing_root": [],
+  "missing_gen": [],
+  "extra": [],
+  "n_json": 50,
+  "dup_json": 0,
+  "N_lhe": 100000,
+  "N_delphes": 100000,
+  "bad_count_seeds": [],
+  "done_ok": 50,
+  "gridpack_sha": [
+   "d61dd4e5aa3b3eff6530545b77f5b97cbf30fe05b68e5db0248bce155ec0f841"
+  ],
+  "size_GB": 0.231
+ }
+}
